@@ -175,7 +175,7 @@ body.show-ghost .module-countdown .ui-ghost{display:block}
   <tr><td>速度</td><td>每秒移動廣告寬度的 12%，逐幀平滑移動</td></tr>
   <tr><td>接縫</td><td>每組文字補間距，使「N 組長度＝一圈周長」，繞回起點無縫；不使用 emoji</td></tr>
   <tr><td>顏色</td><td>色帶吃「背景樣式」（預設深色 90%）；標題吃文字顏色（預設白）；時間吃時間顏色（預設 #FFD400）</td></tr>
-  <tr><td>素材</td><td>客戶素材內縮到色帶內框（四邊各留一個帶寬），等比縮放並一律貼齊內框上下緣：素材比內框瘦長（如 640x960）時左右各裁一點；比內框扁寬（如 640x320、970x250）時左右補底色 #EBEBE9，不裁切</td></tr>
+  <tr><td>素材與安全範圍</td><td>素材維持滿版，不縮放、不裁切；四邊色帶會蓋住素材邊緣，客戶依廣告規範避開：重要內容（文字、價格、Logo、人臉）不要放在四邊色帶範圍內。色帶寬度：640x320＝32px、640x960＝32px、970x250＝25px</td></tr>
   <tr><td>實作</td><td>SVG textPath；色帶用 CSS mask 挖空中間</td></tr>
 </table>
 
@@ -256,7 +256,7 @@ body.show-ghost .module-countdown .ui-ghost{display:block}
     <li>帶寬＝廣告寬度 5%，上限為高度 10%；字級＝帶寬 56%；轉角圓弧半徑＝帶寬。</li>
     <li>實作：SVG <code>textPath</code>；路徑<b>不要封閉</b>（不要用 Z，最後一段用直線畫回起點），否則 Chrome 會把超出終點的文字繞回起點造成重疊。</li>
     <li>無縫接合：每組文字補間距，讓「N 組長度＝一圈周長」；N 第一次計算後固定。</li>
-    <li>客戶素材內縮到色帶內框（四邊各留一個帶寬），等比縮放並貼齊內框上下緣（底部對齊）。素材比內框瘦長時用 <code>object-fit: cover</code> 左右各裁一點（640x960 每邊約 10px）；比內框扁寬時用 <code>contain</code>，左右補底色。目的：避免底部露出空白（素材人物下半身被截斷處會露餡）。</li>
+    <li>素材維持滿版，<b>不縮放、不裁切</b>（已確認）。等比縮小會在上下或左右露出空白，非等比則會裁切，所以改由上稿規範讓客戶避開：四邊色帶範圍內不要放文字、價格、Logo、人臉。色帶寬度＝min(寬 5%, 高 10%)：640x320＝32px、640x960＝32px、970x250＝25px。</li>
     <li>底邊文字上下顛倒：可以接受（已確認）。</li>
   </ul>
 </div>
@@ -321,13 +321,7 @@ function createModule(opt) {
   }
   if (opt.theme === 4) {
     mq = buildMarquee(box, opt.dispW, opt.dispW * opt.h / opt.w, opt.text, opt.dispW / opt.w);
-    // 素材等比縮放、一律貼齊內框上下緣（底部不會露出空白）：
-    //   素材比內框「瘦長」（如 640x960）→ cover，左右各裁一點，底部對齊
-    //   素材比內框「扁寬」（如 640x320、970x250）→ contain，左右補底色，不裁切
-    var dh = opt.dispW * opt.h / opt.w;
-    var innerRatio = (opt.dispW - 2 * mq.t) / (dh - 2 * mq.t), imgRatio = opt.w / opt.h;
-    img.style.cssText = 'box-sizing:border-box;width:100%;height:' + dh + 'px;padding:' + mq.t + 'px;background:#ebebe9;' +
-                        (imgRatio < innerRatio ? 'object-fit:cover;object-position:center bottom' : 'object-fit:contain;object-position:center bottom');
+    // 素材維持滿版（不縮放、不裁切），由客戶依廣告規範把重要內容避開四邊色帶
   }
   el.appendChild(box);
   var ghost = document.createElement('div'); ghost.className = 'countdown-box ui-ghost'; el.appendChild(ghost);
