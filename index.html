@@ -68,7 +68,7 @@ th{background:#f0f2f5}
 .module-countdown .theme-3 .countdown-text{color:var(--fg,#888)!important;font-size:.5em;letter-spacing:.05em;border-bottom:0;padding:0;margin:0 0 .3em}
 .module-countdown .theme-3 .time{color:var(--tc,#333)!important;font-size:.92em!important;font-weight:700;line-height:1}
 .module-countdown .theme-3 .separator{color:var(--tc,#333);font-size:.9em!important;padding:0 .05em}
-.module-countdown .theme-3 .label{color:var(--fg,#aaa)!important;font-size:.4em!important;line-height:1}
+.module-countdown .theme-3 .label{color:var(--fg,#888)!important;font-size:.4em!important;line-height:1}
 .module-countdown .theme-3 .clock-container{gap:.1em}
 .module-countdown .theme-3 .countdown-clock{grid-template-columns:auto auto auto auto auto auto auto;justify-content:start;column-gap:.05em}
 /* 倒數進度條（真實元素）：填滿比例＝本分鐘剩餘時間 ÷ 60 秒，每分鐘循環。
@@ -159,7 +159,7 @@ body.show-ghost .module-countdown .ui-ghost{display:block}
   <tr><td>圓角</td><td>4px</td><td>4px</td><td>0.6em</td></tr>
   <tr><td>標題</td><td>.75em，文字顏色</td><td>同現有，文字顏色</td><td>.5em，文字顏色（預設 #888）</td></tr>
   <tr><td>數字與冒號</td><td>.75em，時間顏色</td><td>同現有，時間顏色</td><td>.92em 粗體，時間顏色（預設 #333）</td></tr>
-  <tr><td>單位（天時分秒）</td><td>.4em 半透明白</td><td>同現有</td><td>.4em，文字顏色（預設 #aaa）</td></tr>
+  <tr><td>單位（天時分秒）</td><td>.4em 半透明白</td><td>同現有</td><td>.4em，文字顏色（預設 #888，同標題）</td></tr>
   <tr><td>動畫</td><td>無</td><td>無</td><td>進度條由空到滿＝本分鐘已過秒數÷60，逐幀更新、每分鐘循環，結束為滿格；🛒（白色圓形底）貼在填滿末端往右跑</td></tr>
   <tr><td>位置</td><td>水平：左／中／右</td><td colspan="2">水平：左／中／右；垂直：上／中／下</td></tr>
   <tr><td>可自訂</td><td>文字顏色、時間顏色、水平位置</td><td>背景樣式、文字顏色、時間顏色、水平／垂直位置</td><td>同左，另加進度條顏色、進度條 emoji（1 個字，留空不顯示）</td></tr>
@@ -208,7 +208,7 @@ body.show-ghost .module-countdown .ui-ghost{display:block}
     <tr><th>項目</th><th>對應欄位</th><th>現有款式-微調</th><th>新款式-進度條</th><th>新款式-跑馬燈邊框</th></tr>
     <tr><td>背景（樣式預設）</td><td>背景樣式</td><td>rgba(0,0,0,.8)＋灰框 rgba(151,151,151,.6)</td><td>#FFFFFF 白卡＋陰影 0 .25em .7em rgba(0,0,0,.18)</td><td>色帶 rgba(20,20,20,.9)</td></tr>
     <tr><td>標題文字</td><td>文字顏色 textColor</td><td>#FEFFFF</td><td>#888888</td><td>#FFFFFF</td></tr>
-    <tr><td>天時分秒單位</td><td>文字顏色 textColor</td><td>rgba(255,255,255,.5)（固定）</td><td>#AAAAAA ※</td><td>#FFFFFF，字級為數字 85%</td></tr>
+    <tr><td>天時分秒單位</td><td>文字顏色 textColor</td><td>rgba(255,255,255,.5)（固定）</td><td>#888888（同標題）</td><td>#FFFFFF，字級為數字 85%</td></tr>
     <tr><td>數字</td><td>時間顏色 timeColor</td><td>#F45450</td><td>#333333</td><td>#FFD400</td></tr>
     <tr><td>冒號／分隔</td><td>時間顏色 timeColor</td><td>同數字 #F45450</td><td>同數字 #333333</td><td>✦ #FFFFFF 60% 透明（跟文字顏色）</td></tr>
     <tr><td>進度條填滿</td><td>進度條顏色 progressColor</td><td>—</td><td>#7B61FF</td><td>—</td></tr>
@@ -216,7 +216,7 @@ body.show-ghost .module-countdown .ui-ghost{display:block}
     <tr><td>emoji 圓形底</td><td>固定</td><td>—</td><td>#FFFFFF＋細陰影</td><td>—</td></tr>
     <tr><td>素材內縮留白</td><td>固定</td><td>—</td><td>—</td><td>#EBEBE9</td></tr>
   </table>
-  <p class="note">※ 進度條款的標題（#888888）與單位（#AAAAAA）共用同一個「文字顏色」欄位：未修改時各用預設色；客戶改了文字顏色後，兩者會變成同一色。若要保留深淺差，建議單位固定為文字顏色的 70% 透明度（待前端確認做法）。</p>
+  <p>進度條款的標題與天時分秒單位共用「文字顏色」欄位，同色顯示（已確認）。</p>
 
   <h3>新款式-進度條：進度條顏色 <code>progressColor</code></h3>
 <pre>"progressColor": {
