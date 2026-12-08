@@ -141,6 +141,7 @@ body.show-ghost .module-countdown .ui-ghost{display:block}
   <span id="gradBox" style="flex-basis:100%"><textarea id="bgGrad" rows="2" style="width:100%;max-width:640px;font-size:12px">background: linear-gradient(0deg,rgba(42, 123, 155, 1) 0%, rgba(87, 199, 133, 1) 50%, rgba(237, 221, 83, 1) 100%);</textarea>
     <small id="gradMsg" style="color:#888">貼上 CSS 漸層語法，格式同 Post Lite「漸層樣式」欄位</small></span>
   <label>進度條色（新款式-進度條） <input type="color" id="mainColor" value="#7b61ff"></label>
+  <label>進度條 emoji（新款式-進度條） <input type="text" id="runnerEmoji" value="🛒" style="width:60px" placeholder="留空＝不顯示"></label>
   <label><input type="checkbox" id="safeOn"> 顯示現有 UI 大小（比對用）</label>
   <button id="endBtn">模擬倒數結束（3 秒後）</button>
   <button id="resetBtn">重設倒數</button>
@@ -161,7 +162,7 @@ body.show-ghost .module-countdown .ui-ghost{display:block}
   <tr><td>單位（天時分秒）</td><td>.4em 半透明白</td><td>同現有</td><td>.4em，文字顏色（預設 #aaa）</td></tr>
   <tr><td>動畫</td><td>無</td><td>無</td><td>進度條由空到滿＝本分鐘已過秒數÷60，逐幀更新、每分鐘循環，結束為滿格；🛒（白色圓形底）貼在填滿末端往右跑</td></tr>
   <tr><td>位置</td><td>水平：左／中／右</td><td colspan="2">水平：左／中／右；垂直：上／中／下</td></tr>
-  <tr><td>可自訂</td><td>文字顏色、時間顏色、水平位置</td><td>背景樣式、文字顏色、時間顏色、水平／垂直位置</td><td>同左，另加進度條色</td></tr>
+  <tr><td>可自訂</td><td>文字顏色、時間顏色、水平位置</td><td>背景樣式、文字顏色、時間顏色、水平／垂直位置</td><td>同左，另加進度條顏色、進度條 emoji（1 個字，留空不顯示）</td></tr>
   <tr><td>倒數結束</td><td>停在最後一次更新值</td><td colspan="2">強制寫入 00:00:00:00 再停止</td></tr>
 </table>
 <h2>新款式-跑馬燈邊框 規格（不受現有 UI 範圍限制）</h2>
@@ -308,10 +309,10 @@ var sizes = [
   { w: 970, h: 250, dispW: 485, bg: 'bg/970x250.jpg?v=202612081520', name: '970x250（橫幅，縮小 50% 顯示，比例相同）' }
 ];
 var rows = [
-  { theme: 0, title: '現有款式', sub: '線上現況，只吃現有欄位（文字顏色、時間顏色、水平位置）', text: 'Countdown' },
-  { theme: 5, title: '現有款式-微調', sub: '外觀同現有，改吃新的欄位設定（背景樣式、垂直位置等）', text: 'Countdown' },
-  { theme: 3, title: '新款式-進度條', sub: '白色卡片、秒針進度條、🛒 跟著跑', text: '距離活動結束' },
-  { theme: 4, title: '新款式-跑馬燈邊框', sub: '倒數文字沿廣告四邊順時針環繞，不受現有 UI 範圍限制', text: '限時倒數' }
+  { theme: 0, title: '現有款式', sub: '線上現況，只吃現有欄位（文字顏色、時間顏色、水平位置）', text: '季末特價倒數' },
+  { theme: 5, title: '現有款式-微調', sub: '外觀同現有，改吃新的欄位設定（背景樣式、垂直位置等）', text: '季末特價倒數' },
+  { theme: 3, title: '新款式-進度條', sub: '白色卡片、秒針進度條、🛒 跟著跑', text: '季末特價倒數' },
+  { theme: 4, title: '新款式-跑馬燈邊框', sub: '倒數文字沿廣告四邊順時針環繞，不受現有 UI 範圍限制', text: '季末特價倒數' }
 ];
 
 function build() {
@@ -388,6 +389,25 @@ function applyControls() {
   });
 }
 
+// 取輸入值的第一個「字」（用 Intl.Segmenter 才不會把 👍🏽、👨‍👩‍👧 這類組合 emoji 拆壞）
+function firstGrapheme(str) {
+  str = (str || '').trim();
+  if (!str) return '';
+  if (window.Intl && Intl.Segmenter) {
+    var it = new Intl.Segmenter('zh', { granularity: 'grapheme' }).segment(str)[Symbol.iterator]().next();
+    return it.done ? '' : it.value.segment;
+  }
+  return Array.from(str)[0];
+}
+function applyRunnerEmoji() {
+  var e = firstGrapheme(document.getElementById('runnerEmoji').value);
+  mods.forEach(function (m) {
+    if (!m.runner) return;
+    m.runner.querySelector('span').textContent = e;
+    m.runner.style.display = e ? '' : 'none';        // 留空＝不顯示白色圓形
+  });
+}
+
 function resetTimer(ms) { start = Date.now(); end = start + ms; }
 
 function tick() {
@@ -438,6 +458,7 @@ function getBgValue() {
 window.addEventListener('load', applyControls);
 window.addEventListener('resize', applyControls);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(applyControls);
+document.getElementById('runnerEmoji').addEventListener('input', applyRunnerEmoji);
 document.getElementById('safeOn').addEventListener('change', function () { document.body.classList.toggle('show-ghost', this.checked); });
 document.getElementById('endBtn').onclick = function () { resetTimer(3000); };
 document.getElementById('resetBtn').onclick = function () { resetTimer((3 * 24 + 5) * 3600 * 1000); };
