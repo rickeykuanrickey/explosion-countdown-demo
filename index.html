@@ -115,6 +115,60 @@ body.show-ghost .module-countdown .ui-ghost{display:block}
 </head>
 <body>
 <h1>Explosion「倒數計時」｜現有款式、微調與新款式（沿用真實模組結構）</h1>
+<!-- ===== 專案背景（同步自 Shortcut Epic 117630）===== -->
+<style>
+  .brief{background:#fff;border:1px solid #e3e5e9;border-radius:10px;padding:16px 22px;margin:10px 0 18px;font-size:13px;line-height:1.75;max-width:980px}
+  .brief h3{font-size:14px;margin:14px 0 4px}
+  .brief h3:first-child{margin-top:0}
+  .brief ul,.brief ol{margin:2px 0 6px;padding-left:20px}
+  .brief .tag{display:inline-block;font-size:11px;padding:1px 8px;border-radius:10px;background:#fff4e5;color:#b45309;margin-left:6px;vertical-align:middle}
+  .brief .muted{color:#888;font-size:12px}
+</style>
+<div class="brief">
+  <h3>專案背景<span class="tag">前期研究中</span></h3>
+  <p class="muted">內容同步自 Shortcut Epic「[倒數計時]改版」；Demo 與欄位規格已大致收斂，待決定上線款式與前端評估。</p>
+
+  <h3>原始需求（業務）</h3>
+  <ul>
+    <li>客戶經常詢問倒數計時，但因樣式過舊而未選購。</li>
+    <li>客戶詢問競品案例時，我們也拿不出案例；業務已回覆沒有其他可參考案例。</li>
+    <li>現有 Demo：<a href="https://demo2.now-tracking.com/bSd" target="_blank" rel="noopener">demo2.now-tracking.com/bSd</a></li>
+  </ul>
+
+  <h3>目標</h3>
+  <ul>
+    <li>新增可銷售的新樣式，讓業務有案例可展示、可報價。</li>
+    <li>舊樣式保留，已上線的舊客戶不受影響。</li>
+  </ul>
+
+  <h3>版位範圍與開發順序（已與業務確認）</h3>
+  <ol>
+    <li><b>Explosion 1.0（插件）：第一階段，先開發</b>　← 本頁 Demo 範圍</li>
+    <li>Motion＋Explosion 2.0 置底：後續階段</li>
+    <li>Nation＋Explosion 2.0 文中插頁：後續階段</li>
+  </ol>
+  <p class="muted">目前只有 Explosion 1.0 有倒數模組；2.0（Motion、Nation）沒有倒數模組，第 2、3 項等於在 2.0 架構上新做。</p>
+
+  <h3>已確認</h3>
+  <ul>
+    <li>新增款式，舊款式保留；沒有設計師，由 AI 做需求示意 Demo，前端依本頁 Demo 與「工程說明」開發；沒有時間壓力，排入一般開發排程。</li>
+    <li>Demo 款式：現有款式-微調、新款式-進度條、新款式-跑馬燈邊框。</li>
+    <li>欄位：文字顏色、時間顏色沿用現有欄位；新增背景樣式、垂直位置；進度條款另加進度條顏色與 emoji。</li>
+    <li>預設色：切換款式時自動帶入該款預設色，色碼採 Demo 目前配色。不做 Post Lite 的漸層透明度設定。</li>
+    <li>跑馬燈邊框：底邊文字上下顛倒可接受；素材維持滿版不縮放，依廣告規範請客戶避開四邊色帶。</li>
+  </ul>
+
+  <h3>待確認</h3>
+  <ul>
+    <li>最終上線哪幾款</li>
+    <li>前端負責人與工作量評估</li>
+    <li>廣告上稿規範文件補上「跑馬燈邊框」的安全範圍</li>
+    <li>是否拆前端、後端開發票（後台 schema 需新增欄位）</li>
+    <li>第 2、3 項版位（2.0）的開發時程與款式是否沿用 1.0</li>
+  </ul>
+  <p class="muted">相關票：Epic 117630「[倒數計時]改版」、sc-117631「[研究][PM][倒數計時]改版-前期研究」</p>
+</div>
+
 <div class="sub">
   結構完全沿用現有模組：背景圖＋<code>.countdown-box</code>（標題文字＋天時分秒），新樣式只是加上一個樣式類別，倒數計算與多尺寸縮放邏輯不變。<br>
   尺寸機制：真實模組以「寬度 ÷ 320」換算字級，各尺寸只是同一套比例放大；下方 640x320、640x960、970x250 皆以原比例縮小顯示。
