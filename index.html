@@ -196,11 +196,27 @@ body.show-ghost .module-countdown .ui-ghost{display:block}
     <li>舊款式（現有款式）保留，已上線的舊廣告不受影響；新增「款式」欄位切換（欄位名稱暫定 <code>styleType</code>，正式名稱與選項值待前端確認）。</li>
     <li>倒數結束：強制寫入 <code>00:00:00:00</code> 後再停止計時（現有程式停在最後一次更新值，例如 00:00:00:01）。</li>
     <li>文字顏色、時間顏色：沿用現有欄位 <code>textColor</code> / <code>timeColor</code>，新舊款式共用，不新增欄位。</li>
-    <li>切換到新款式時，<b>自動帶入該款的預設色</b>（已確認）。現有預設時間顏色為紅色 <code>#F45450</code>，新款式不沿用這個紅色。</li>
+    <li>切換到新款式時，<b>自動帶入該款的預設色</b>（已確認），預設值見下方「各款預設顏色」表。現有預設時間顏色為紅色 <code>#F45450</code>，新款式不沿用這個紅色。</li>
     <li>背景樣式（參考 Post Lite）：樣式預設／透明／單色（色票＋透明度 0～1）／漸層（CSS 語法）。<b>不做</b> Post Lite 的漸層透明度設定（已確認）。</li>
     <li>位置：水平左／中／右（現有）＋垂直上／中／下（新增）。</li>
     <li>多尺寸：沿用現有縮放邏輯（字級＝寬度 ÷ 320），內距用 em，不要用 %（% 會以整個廣告寬度計算，曾造成時鐘溢出）。</li>
   </ul>
+
+  <h3>各款預設顏色（已確認：採用 Demo 目前配色）</h3>
+  <p>切換款式時，下列欄位自動帶入該款預設值；客戶改過後以客戶設定為準。</p>
+  <table class="spec" style="max-width:900px">
+    <tr><th>項目</th><th>對應欄位</th><th>現有款式-微調</th><th>新款式-進度條</th><th>新款式-跑馬燈邊框</th></tr>
+    <tr><td>背景（樣式預設）</td><td>背景樣式</td><td>rgba(0,0,0,.8)＋灰框 rgba(151,151,151,.6)</td><td>#FFFFFF 白卡＋陰影 0 .25em .7em rgba(0,0,0,.18)</td><td>色帶 rgba(20,20,20,.9)</td></tr>
+    <tr><td>標題文字</td><td>文字顏色 textColor</td><td>#FEFFFF</td><td>#888888</td><td>#FFFFFF</td></tr>
+    <tr><td>天時分秒單位</td><td>文字顏色 textColor</td><td>rgba(255,255,255,.5)（固定）</td><td>#AAAAAA ※</td><td>#FFFFFF，字級為數字 85%</td></tr>
+    <tr><td>數字</td><td>時間顏色 timeColor</td><td>#F45450</td><td>#333333</td><td>#FFD400</td></tr>
+    <tr><td>冒號／分隔</td><td>時間顏色 timeColor</td><td>同數字 #F45450</td><td>同數字 #333333</td><td>✦ #FFFFFF 60% 透明（跟文字顏色）</td></tr>
+    <tr><td>進度條填滿</td><td>進度條顏色 progressColor</td><td>—</td><td>#7B61FF</td><td>—</td></tr>
+    <tr><td>進度條軌道</td><td>固定</td><td>—</td><td>#E6E6EE</td><td>—</td></tr>
+    <tr><td>emoji 圓形底</td><td>固定</td><td>—</td><td>#FFFFFF＋細陰影</td><td>—</td></tr>
+    <tr><td>素材內縮留白</td><td>固定</td><td>—</td><td>—</td><td>#EBEBE9</td></tr>
+  </table>
+  <p class="note">※ 進度條款的標題（#888888）與單位（#AAAAAA）共用同一個「文字顏色」欄位：未修改時各用預設色；客戶改了文字顏色後，兩者會變成同一色。若要保留深淺差，建議單位固定為文字顏色的 70% 透明度（待前端確認做法）。</p>
 
   <h3>新款式-進度條：進度條顏色 <code>progressColor</code></h3>
 <pre>"progressColor": {
