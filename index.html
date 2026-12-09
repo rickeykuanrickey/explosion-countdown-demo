@@ -471,7 +471,7 @@ function createModule(opt) {
   if (opt.theme === 6) fl = buildFlip(refs);
   if (opt.theme === 7) rg = buildRing(refs);
   el.appendChild(box);
-  var ghost =document.createElement('div'); ghost.className = 'countdown-box ui-ghost'; el.appendChild(ghost);
+  var ghost = document.createElement('div'); ghost.className = 'countdown-box ui-ghost'; el.appendChild(ghost);
   return { el: el, box: box, track: track, fill: fill, runner: runner, mq: mq, fl: fl, rg: rg, tw: 0, ghost: ghost, refs: refs, theme: opt.theme, sizeIdx: opt.sizeIdx };
 }
 
