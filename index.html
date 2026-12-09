@@ -19,6 +19,9 @@ h2{font-size:16px;margin:36px 0 10px}
 .cell .cap{font-size:12px;color:#777;margin-bottom:6px}
 .rowtitle{grid-column:1/-1;font-size:14px;font-weight:700;margin-top:10px}
 .rowtitle small{font-weight:400;color:#777;margin-left:8px}
+.rowtitle .presets{margin-left:14px;font-weight:400}
+.rowtitle .pbtn{border:1px solid #cfd3da;background:#fff;border-radius:6px;padding:2px 9px;cursor:pointer;font-size:12px;margin-left:4px}
+.rowtitle .pbtn.on{border-color:#7b61ff;background:#f1edff;color:#5b45d6;font-weight:600}
 table{border-collapse:collapse;font-size:12px;background:#fff;width:100%}
 td,th{border:1px solid #e3e5e9;padding:6px 9px;text-align:left;vertical-align:top}
 th{background:#f0f2f5}
@@ -107,24 +110,26 @@ th{background:#f0f2f5}
 .module-countdown .theme-7{background:var(--bgc,rgba(17,19,23,.72));box-shadow:0 .3em 1em rgba(0,0,0,.18)}
 .module-countdown .countdown-box.theme-6.bg-clear,.module-countdown .countdown-box.theme-7.bg-clear{-webkit-backdrop-filter:none;backdrop-filter:none}
 .module-countdown .theme-6 .countdown-text,.module-countdown .theme-7 .countdown-text{font-size:.55em;font-weight:600;letter-spacing:.06em;border-bottom:0;padding:0;margin:0 0 .6em;line-height:1.2}
-.module-countdown .theme-6 .countdown-text{color:var(--fg,#222)!important}
+.module-countdown .theme-6 .countdown-text{color:var(--fg,#222)!important;text-shadow:var(--tsh,none)}
 .module-countdown .theme-7 .countdown-text{color:var(--fg,#fff)!important}
 .module-countdown .theme-6 .countdown-clock,.module-countdown .theme-7 .countdown-clock{grid-template-columns:repeat(4,1fr);column-gap:.24em}
 .module-countdown .theme-6 .separator,.module-countdown .theme-7 .separator{display:none}
 .module-countdown .theme-6 .clock-container,.module-countdown .theme-7 .clock-container{align-items:center;gap:.18em}
 .module-countdown .theme-6 .label,.module-countdown .theme-7 .label{font-size:.4em!important;letter-spacing:.08em;line-height:1}
-.module-countdown .theme-6 .label{color:var(--fg,#222)!important;opacity:.7}
-.module-countdown .theme-7 .label{color:var(--fg,#fff)!important;opacity:.65}
-/* 翻牌：每一位數一張卡片（上下兩半，中間細分隔線＋兩側小缺口）。.top／.bot 是靜態上下半，.ff 是翻動的上半片，.fb 是落下的下半片。全部不透明 */
+.module-countdown .theme-6 .label{color:var(--fg,#222)!important;opacity:.7;text-shadow:var(--tsh,none)}
+.module-countdown .theme-7 .label{color:var(--lc,var(--fg,#fff))!important;opacity:var(--lop,.65)}
+/* 翻牌：每一位數一張卡片（上下兩半，中間細分隔線＋兩側小缺口）。.top／.bot 是靜態上下半，.ff 是翻動的上半片，.fb 是落下的下半片。
+   卡片顏色與透明度由程式從「卡片顏色／卡片透明度」算出 --ct1/--ct2（上半漸層）、--cb1/--cb2（下半漸層）、--cn（缺口），預設值等於 #272A2F、不透明。
+   .fc 本身沒有底色（底色由上下半各自提供），半透明時才不會疊兩層。 */
 .module-countdown .theme-6 .time{display:flex;gap:.06em;font-size:1em!important}
-.module-countdown .fc{position:relative;display:block;width:.72em;height:1em;border-radius:.12em;background:#232629;box-shadow:0 .06em .16em rgba(0,0,0,.35)}
+.module-countdown .fc{position:relative;display:block;width:.72em;height:1em;border-radius:.12em;box-shadow:var(--cshadow,0 .06em .16em rgba(0,0,0,.35))}
 .module-countdown .fc::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;margin-top:-.5px;background:rgba(0,0,0,.65);box-shadow:0 1px 0 rgba(255,255,255,.07);z-index:5}
 .module-countdown .fc::before{content:"";position:absolute;left:0;right:0;top:calc(50% - .06em);height:.12em;z-index:6;pointer-events:none;
-  background:radial-gradient(circle at 0 50%,#101215 .045em,transparent .05em),radial-gradient(circle at 100% 50%,#101215 .045em,transparent .05em)}
+  background:radial-gradient(circle at 0 50%,var(--cn,#101215) .045em,transparent .05em),radial-gradient(circle at 100% 50%,var(--cn,#101215) .045em,transparent .05em)}
 .module-countdown .fc .h{position:absolute;left:0;width:100%;height:50%;overflow:hidden;backface-visibility:hidden}
-.module-countdown .fc .h.t{top:0;border-radius:.12em .12em 0 0;background:linear-gradient(#2e3238,#272a2f);box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
-.module-countdown .fc .h.b{bottom:0;border-radius:0 0 .12em .12em;background:linear-gradient(#232629,#1d1f23)}
-.module-countdown .fc .h b{position:absolute;left:0;width:100%;height:200%;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:700;font-size:.7em;font-variant-numeric:tabular-nums;line-height:1;color:var(--tc,#fff)}
+.module-countdown .fc .h.t{top:0;border-radius:.12em .12em 0 0;background:linear-gradient(var(--ct1,#2e3238),var(--ct2,#272a2f));box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
+.module-countdown .fc .h.b{bottom:0;border-radius:0 0 .12em .12em;background:linear-gradient(var(--cb1,#232629),var(--cb2,#1d1f23))}
+.module-countdown .fc .h b{position:absolute;left:0;width:100%;height:200%;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:700;font-size:.7em;font-variant-numeric:tabular-nums;line-height:1;color:var(--tc,#fff);text-shadow:0 .03em .08em rgba(0,0,0,.35)}
 .module-countdown .fc .h.t b{top:0}
 .module-countdown .fc .h.b b{bottom:0}
 .module-countdown .fc .flap{display:none;z-index:3}
@@ -137,9 +142,15 @@ th{background:#f0f2f5}
 .module-countdown .fc.flip .fb{animation:fc-fb .15s ease-out .15s both}
 .module-countdown .fc.flip .fb::after{animation:fc-sh-out .15s ease-out .15s both}
 .module-countdown .fc.flip .top b{animation:fc-hold-t .15s steps(1,end)}
-.module-countdown .fc.flip .bot b{animation:fc-hold-b .15s steps(1,end) forwards}
-@keyframes fc-ff{from{transform:perspective(8em) rotateX(0)}to{transform:perspective(8em) rotateX(-90deg)}}
-@keyframes fc-fb{from{transform:perspective(8em) rotateX(90deg)}to{transform:perspective(8em) rotateX(0)}}
+.module-countdown .fc.flip .bot b{animation:fc-hold-b .1501s steps(1,end) forwards}
+/* 半透明（透明度 < 1，由程式加 .translucent）：同一區域同一時間只露出一層。
+   上半區：翻下的半片（舊數字）轉到 90 度前，靜態上半片連同底色整片隱藏；下半區：落下的半片接手後，靜態下半片整片隱藏到動畫結束。
+   只加在靜態半片的 backdrop-filter 讓數字不被底圖干擾；翻動中的半片不加（3D 轉動中的模糊在 Safari 可能畫錯） */
+.module-countdown .translucent .fc.flip .top{animation:fc-hold-t .15s steps(1,end)}
+.module-countdown .translucent .fc.flip .bot{animation:fc-hold-b .1501s steps(1,end) forwards} /* 多 0.1ms：落下的半片開始的那一刻，靜態下半片仍在，交接點不會出現空窗 */
+.module-countdown .translucent .fc .h.top,.module-countdown .translucent .fc .h.bot{-webkit-backdrop-filter:blur(.25em);backdrop-filter:blur(.25em)}
+@keyframes fc-ff{from{transform:perspective(8em) rotateX(0)}to{transform:perspective(8em) rotateX(-90deg);visibility:hidden}}
+@keyframes fc-fb{from{transform:perspective(8em) rotateX(90deg);visibility:hidden}to{transform:perspective(8em) rotateX(0)}}
 @keyframes fc-sh-in{from{opacity:0}to{opacity:.5}}
 @keyframes fc-sh-out{from{opacity:.5}to{opacity:0}}
 @keyframes fc-hold-t{from{visibility:hidden}to{visibility:hidden}}
@@ -148,7 +159,7 @@ th{background:#f0f2f5}
 .module-countdown .theme-7{--main:var(--c7,#fff)}
 .module-countdown .theme-7 .time{position:relative;display:block;width:1.5em;height:1.5em;font-size:1em!important}
 .module-countdown .theme-7 .rg{position:absolute;left:0;top:0;width:100%;height:100%}
-.module-countdown .theme-7 .rg-track{fill:none;stroke:rgba(255,255,255,.18);stroke-width:2.8}
+.module-countdown .theme-7 .rg-track{fill:none;stroke:rgba(255,255,255,.2);stroke:color-mix(in srgb,var(--main) 20%,transparent);stroke-width:2.8}
 .module-countdown .theme-7 .rg-arc{fill:none;stroke:var(--main);stroke-width:2.8;stroke-linecap:round;stroke-dasharray:116.87;stroke-dashoffset:116.87}
 .module-countdown .theme-7 .rg-num{position:absolute;left:0;top:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:.55em;font-variant-numeric:tabular-nums;color:var(--tc,#fff)}
 /* 970x250 橫幅：縮小卡片與圓環，避免超出廣告高度（640x960 直式與一般尺寸相同，不另排版） */
@@ -256,6 +267,8 @@ body.show-ghost .module-countdown .ui-ghost{display:block}
   <span id="gradBox" style="flex-basis:100%"><textarea id="bgGrad" rows="2" style="width:100%;max-width:640px;font-size:12px">background: linear-gradient(0deg,rgba(42, 123, 155, 1) 0%, rgba(87, 199, 133, 1) 50%, rgba(237, 221, 83, 1) 100%);</textarea>
     <small id="gradMsg" style="color:#888">貼上 CSS 漸層語法，格式同 Post Lite「漸層樣式」欄位</small></span>
   <label>進度條色（進度條、圓圈） <input type="color" id="mainColor" value="#7b61ff"></label>
+  <label>卡片顏色（翻牌） <input type="color" id="cardColor" value="#272a2f"></label>
+  <label>卡片透明度（翻牌） <input type="number" id="cardAlpha" min="0" max="1" step="0.1" value="1" style="width:56px"> <small style="color:#888">0 完全透明～1 不透明</small></label>
   <label>進度條 emoji（新款式-進度條） <input type="text" id="runnerEmoji" value="🛒" style="width:60px" placeholder="留空＝不顯示"></label>
   <label><input type="checkbox" id="safeOn"> 顯示現有 UI 大小（比對用）</label>
   <button id="endBtn">模擬倒數結束（3 秒後）</button>
@@ -287,11 +300,11 @@ body.show-ghost .module-countdown .ui-ghost{display:block}
   <tr><td>背景</td><td>rgba(0,0,0,.8)＋灰框，寫死</td><td>吃「背景樣式」，預設同現有</td><td>吃「背景樣式」，預設白色卡片＋陰影</td><td>吃「背景樣式」，預設霧面白玻璃 rgba(255,255,255,.78)＋backdrop-filter: blur(.4em)，陰影 0 .3em 1em rgba(0,0,0,.12)，無框</td><td>吃「背景樣式」，預設深色霧面玻璃 rgba(17,19,23,.72)＋backdrop-filter: blur(.4em)，陰影 0 .3em 1em rgba(0,0,0,.18)，無框</td></tr>
   <tr><td>圓角</td><td>4px</td><td>4px</td><td>0.6em</td><td>0.45em（卡片 .12em）</td><td>0.45em</td></tr>
   <tr><td>標題</td><td>.75em，文字顏色</td><td>同現有，文字顏色</td><td>.5em，文字顏色（預設 #888）</td><td>.55em、字重 600、字距 .06em，文字顏色（預設 #222222），無底線</td><td>.55em、字重 600、字距 .06em，文字顏色（預設 #FFFFFF），無底線</td></tr>
-  <tr><td>數字與冒號</td><td>.75em，時間顏色</td><td>同現有，時間顏色</td><td>.92em 粗體，時間顏色（預設 #333）</td><td>每位數一張卡片（寬 .72em、高 1em，橫幅 .6em、.84em；每組兩張間距 .06em、組與組間距 .24em），數字為卡片高度 70%、粗體 700、系統字型 tabular-nums，時間顏色（預設 #FFFFFF）；無冒號；卡片為深炭色，上半 #2E3238→#272A2F、下半 #232629→#1D1F23 淡漸層（不透明，翻動時才不會透出舊數字），內側頂端 1px 亮線，外陰影 0 .06em .16em rgba(0,0,0,.35)；中間深色 1px 分隔線加極淡亮線，兩側各一個小缺口</td><td>圓環中央 .55em、字重 600、tabular-nums，時間顏色（預設 #FFFFFF）；無冒號；細線環直徑 1.5em（橫幅 1.15em），線寬＝直徑 7%、線端圓頭，軌道 rgba(255,255,255,.18)</td></tr>
+  <tr><td>數字與冒號</td><td>.75em，時間顏色</td><td>同現有，時間顏色</td><td>.92em 粗體，時間顏色（預設 #333）</td><td>每位數一張卡片（寬 .72em、高 1em，橫幅 .6em、.84em；每組兩張間距 .06em、組與組間距 .24em），數字為卡片高度 70%、粗體 700、系統字型 tabular-nums，時間顏色（預設 #FFFFFF）；無冒號；數字加細陰影 0 .03em .08em rgba(0,0,0,.35)；卡片色由「卡片顏色」欄位（預設 #272A2F）推算上下半淡漸層（上半 ×1.19→原色、下半 ×0.895→×0.74，預設即 #2E3238→#272A2F、#232629→#1D1F23），再套「卡片透明度」（預設 1＝不透明；半透明時靜態半片加 backdrop-filter: blur(.25em)），內側頂端 1px 亮線，外陰影 0 .06em .16em rgba(0,0,0,.35)；中間深色 1px 分隔線加極淡亮線，兩側各一個小缺口</td><td>圓環中央 .55em、字重 600、tabular-nums，時間顏色（預設 #FFFFFF）；無冒號；細線環直徑 1.5em（橫幅 1.15em），線寬＝直徑 7%、線端圓頭，軌道＝進度條色的 20% 不透明度（自動換算）</td></tr>
   <tr><td>單位（天時分秒）</td><td>.4em 半透明白</td><td>同現有</td><td>.4em，文字顏色（預設 #888，同標題）</td><td>.4em、字距 .08em，文字顏色（預設 #222222，單位以 70% 不透明度顯示，約 #666）</td><td>.4em、字距 .08em，文字顏色（預設 #FFFFFF，單位以 65% 不透明度顯示），在圓環下方</td></tr>
-  <tr><td>動畫</td><td>無</td><td>無</td><td>進度條由空到滿＝本分鐘已過秒數÷60，逐幀更新、每分鐘循環，結束為滿格；🛒（白色圓形底）貼在填滿末端往右跑</td><td>數字變動時只有那一位翻：上半片以 rotateX 往下翻 0.15 秒（ease-in），下半片再落下 0.15 秒（ease-out），翻動中的半片疊一層由淡到深（或由深到淡）的陰影，共約 0.3 秒</td><td>進度弧從 12 點鐘方向順時針；秒＝剩餘秒÷60（逐幀平滑）、分＝剩餘分÷60、時＝剩餘時÷24、天＝剩餘天數÷30（上限滿格，待確認：天數沒有天然上限）</td></tr>
+  <tr><td>動畫</td><td>無</td><td>無</td><td>進度條由空到滿＝本分鐘已過秒數÷60，逐幀更新、每分鐘循環，結束為滿格；🛒（白色圓形底）貼在填滿末端往右跑</td><td>數字變動時只有那一位翻：上半片以 rotateX 往下翻 0.15 秒（ease-in），下半片再落下 0.15 秒（ease-out），翻動中的半片疊一層由淡到深（或由深到淡）的陰影，共約 0.3 秒；翻動時同一區域同一時間只露出一層（上半區翻到 90 度前只看翻動的半片，下半區落下的半片接手後才隱藏靜態下半片），半透明時才不會透出舊數字</td><td>進度弧從 12 點鐘方向順時針；秒＝剩餘秒÷60（逐幀平滑）、分＝剩餘分÷60、時＝剩餘時÷24、天＝剩餘天數÷30（上限滿格，待確認：天數沒有天然上限）</td></tr>
   <tr><td>位置</td><td>水平：左／中／右</td><td colspan="4">水平：左／中／右；垂直：上／中／下</td></tr>
-  <tr><td>可自訂</td><td>文字顏色、時間顏色、水平位置</td><td>背景樣式、文字顏色、時間顏色、水平／垂直位置</td><td>同左，另加進度條顏色、進度條 emoji（1 個字，留空不顯示）</td><td>背景樣式、文字顏色、時間顏色、水平／垂直位置</td><td>背景樣式、文字顏色、時間顏色、水平／垂直位置，另加進度條顏色（圓環弧線，預設 #FFFFFF）</td></tr>
+  <tr><td>可自訂</td><td>文字顏色、時間顏色、水平位置</td><td>背景樣式、文字顏色、時間顏色、水平／垂直位置</td><td>同左，另加進度條顏色、進度條 emoji（1 個字，留空不顯示）</td><td>背景樣式、文字顏色、時間顏色、水平／垂直位置，另加卡片顏色（預設 #272A2F）、卡片透明度（0～1，預設 1）</td><td>背景樣式、文字顏色、時間顏色、水平／垂直位置，另加進度條顏色（圓環弧線，預設 #FFFFFF）</td></tr>
   <tr><td>倒數結束</td><td>停在最後一次更新值</td><td colspan="4">強制寫入 00:00:00:00 再停止；圓圈款圓環全空，翻牌款翻到 00 後停住</td></tr>
 </table>
 <h2>新款式-跑馬燈邊框 規格（不受現有 UI 範圍限制）</h2>
@@ -341,7 +354,9 @@ body.show-ghost .module-countdown .ui-ghost{display:block}
     <tr><td>數字</td><td>時間顏色 timeColor</td><td>#F45450</td><td>#333333</td><td>#FFD400</td><td>#FFFFFF</td><td>#FFFFFF</td></tr>
     <tr><td>冒號／分隔</td><td>時間顏色 timeColor</td><td>同數字 #F45450</td><td>同數字 #333333</td><td>✦ #FFFFFF 60% 透明（跟文字顏色）</td><td>無冒號</td><td>無冒號</td></tr>
     <tr><td>進度條填滿</td><td>進度條顏色 progressColor</td><td>—</td><td>#7B61FF</td><td>—</td><td>—</td><td>#FFFFFF（圓環進度弧）</td></tr>
-    <tr><td>進度條軌道</td><td>固定</td><td>—</td><td>#E6E6EE</td><td>—</td><td>—</td><td>rgba(255,255,255,.18)（固定，圓環軌道）</td></tr>
+    <tr><td>進度條軌道</td><td>固定</td><td>—</td><td>#E6E6EE</td><td>—</td><td>—</td><td>進度條色的 20% 不透明度（自動換算，預設即白 20%）</td></tr>
+    <tr><td>翻牌卡片顏色</td><td>卡片顏色 cardColor（暫定）</td><td>—</td><td>—</td><td>—</td><td>#272A2F（上下半漸層由程式推算）</td><td>—</td></tr>
+    <tr><td>翻牌卡片透明度</td><td>卡片透明度 cardOpacity（暫定）</td><td>—</td><td>—</td><td>—</td><td>1（不透明）</td><td>—</td></tr>
     <tr><td>emoji 圓形底</td><td>固定</td><td>—</td><td>#FFFFFF＋細陰影</td><td>—</td><td>—</td><td>—</td></tr>
     <tr><td>素材內縮留白</td><td>固定</td><td>—</td><td>—</td><td>#EBEBE9</td><td>—</td><td>—</td></tr>
   </table>
@@ -396,7 +411,26 @@ body.show-ghost .module-countdown .ui-ghost{display:block}
     <li>方塊寬度 40%、外距 4%，與現有 UI 同一個範圍，不壓住主視覺人物；不鎖現有 UI 高度、依內容，640x960 高度不超過廣告高度 15%。<span class="note">待確認：實際高度是否接受略高於現有 UI。</span></li>
     <li>面板為霧面白玻璃：<code>rgba(255,255,255,.78)</code>＋<code>backdrop-filter: blur(.4em)</code>，<code>backdrop-filter</code> 需同時寫 <code>-webkit-</code> 前綴；不支援的瀏覽器會退回半透明底色，仍可讀。</li>
     <li>字型：系統字型＋<code>font-variant-numeric: tabular-nums</code>，數字粗體，不嵌字型。<span class="note">待確認：若要像參考圖的窄體字，需另嵌字型，要評估 zip 大小與授權。</span></li>
-    <li>卡片為深炭色上下半淡漸層（上 <code>#2E3238→#272A2F</code>、下 <code>#232629→#1D1F23</code>），必須不透明（半透明時翻動的半片會透出底下的舊數字）；中間分隔線兩側有小缺口；時間顏色管數字，文字顏色管標題與天時分秒單位。</li>
+    <li>卡片色由「卡片顏色」欄位決定，上下半淡漸層由程式推算（上半把 RGB 乘 1.19、下半乘 0.895→0.744，預設 <code>#272A2F</code> 就是 <code>#2E3238→#272A2F</code> 與 <code>#232629→#1D1F23</code>），再套「卡片透明度」（rgba 的 alpha）；中間分隔線兩側有小缺口；時間顏色管數字（加細陰影 <code>0 .03em .08em rgba(0,0,0,.35)</code>），文字顏色管標題與天時分秒單位。</li>
+    <li><b>同一區域同一時間只露出一層</b>：卡片透明度 &lt; 1 時，翻動的半片與底下的靜態半片若同時顯示，兩層半透明底色與新舊數字會疊在一起，舊數字會透出來。做法：上半區，翻動前半段只顯示翻下的半片（舊數字），靜態上半片（新數字）連同底色整片隱藏，翻過 90 度才顯示；下半區，靜態下半片（舊數字）顯示到落下的半片開始覆蓋，之後由落下的半片（新數字）取代，靜態下半片隱藏到動畫結束才換成新數字。<code>.fc</code> 本身不放底色，底色由上下半各自提供。透明度 1 時外觀與不透明版相同。</li>
+    <li>半透明時，靜態半片加 <code>backdrop-filter: blur(.25em)</code>（含 <code>-webkit-</code>）讓數字不被底圖干擾；翻動中的半片不加，因為 3D 轉動中的模糊在 Safari 可能畫錯。<span class="note">待確認：Safari／iOS 實機測試。</span></li>
+  </ul>
+  <p>卡片顏色、卡片透明度為新增欄位，欄位名稱暫定 <code>cardColor</code>、<code>cardOpacity</code>，正式名稱待前端確認：</p>
+<pre>"cardColor": {
+  "type": "string",
+  "default": "#272A2F",
+  "ui": { "label": "卡片顏色", "widget": "color-picker" },
+  "rules": { "colorHex": true },
+  "dependencies": { "styleType": "flip" }
+}
+"cardOpacity": {
+  "type": "number",
+  "default": 1,
+  "ui": { "label": "卡片透明度", "widget": "number-input", "help": { "show": true, "content": "0 完全透明～1 不透明" } },
+  "rules": { "min": 0, "max": 1, "step": 0.1 },
+  "dependencies": { "styleType": "flip" }
+}</pre>
+  <ul>
     <li>天數超過 99 時的顯示方式（第三位數）<span class="note">待確認</span>，Demo 只畫兩位。</li>
     <li>倒數結束：強制寫入 00 並停住，不再翻動。</li>
     <li>開啟影片背景時，右下角音量鈕（<code>right/bottom 10px</code>）可能與方塊重疊，<span class="note">待確認</span>。</li>
@@ -407,12 +441,24 @@ body.show-ghost .module-countdown .ui-ghost{display:block}
     <li>實作：每個單位一個 SVG 圓環（軌道＋進度弧，<code>stroke-dasharray</code>＋<code>stroke-dashoffset</code>），從 12 點鐘方向順時針；環中央是數字，環下方是單位。</li>
     <li>比例：秒＝剩餘秒 ÷ 60、分＝剩餘分 ÷ 60、時＝剩餘時 ÷ 24、天＝剩餘天數 ÷ 30（上限滿格）。<span class="note">待確認：天數沒有天然上限，30 天為示意值。</span></li>
     <li>秒的弧用 <code>requestAnimationFrame</code> 逐幀平滑更新，只改 <code>stroke-dashoffset</code>，不觸發版面重排；天、時、分每秒更新一次。</li>
-    <li>進度弧顏色共用「進度條顏色」欄位，但圓圈款預設為 <code>#FFFFFF</code>；軌道固定 <code>rgba(255,255,255,.18)</code>，不開放設定；環線細（線寬＝直徑 7%）、線端圓頭。</li>
+    <li>進度弧顏色共用「進度條顏色」欄位，但圓圈款預設為 <code>#FFFFFF</code>；軌道＝進度條顏色的 20% 不透明度（<code>color-mix(in srgb, 進度條色 20%, transparent)</code>，不支援時退回 <code>rgba(255,255,255,.2)</code>），不開放設定，淺色與深色進度弧都看得到軌道；環線細（線寬＝直徑 7%）、線端圓頭。</li>
     <li>方塊寬度 40%、外距 4%（同現有 UI），高度依內容；所有尺寸四個圓一律排一列，640x960 高度不超過廣告高度 15%。</li>
     <li>面板為深色霧面玻璃：<code>rgba(17,19,23,.72)</code>＋<code>backdrop-filter: blur(.4em)</code>，需同時寫 <code>-webkit-</code> 前綴；不支援的瀏覽器會退回半透明底色，仍可讀。</li>
     <li>倒數結束：數字 00，圓環全空。</li>
     <li>開啟影片背景時，右下角音量鈕（<code>right/bottom 10px</code>）可能與方塊重疊，<span class="note">待確認</span>。</li>
   </ul>
+
+  <h3>Demo 預設組合（僅示意）</h3>
+  <p>翻牌、圓圈兩列的標題右側各有三個按鈕，一鍵切換該列三個模組的風格，供提案展示用，<b>不是後台欄位</b>。正式是否做成後台「樣式組合」選項<span class="note">待確認</span>。控制列有動過的值會蓋過預設組合。</p>
+  <table class="spec" style="max-width:980px">
+    <tr><th>款式</th><th>組合</th><th>背景樣式</th><th>卡片顏色／透明度</th><th>數字（時間顏色）</th><th>標題</th><th>單位</th><th>其他</th></tr>
+    <tr><td>翻牌</td><td>經典深炭</td><td>樣式預設（霧面白玻璃）</td><td>#272A2F／1</td><td>#FFFFFF</td><td>#222222</td><td>#222222</td><td>—</td></tr>
+    <tr><td>翻牌</td><td>透明玻璃</td><td>透明（無底板）</td><td>#14161A／0.5</td><td>#FFFFFF</td><td>#1D1D1F</td><td>#1D1D1F</td><td>標題與單位加光暈 <code>0 0 .3em rgba(255,255,255,.8)</code></td></tr>
+    <tr><td>翻牌</td><td>白卡黑字</td><td>透明（無底板）</td><td>#FFFFFF／0.92</td><td>#1D1D1F</td><td>#1D1D1F</td><td>#1D1D1F</td><td>卡片外陰影加深為 <code>0 .08em .22em rgba(0,0,0,.5)</code></td></tr>
+    <tr><td>圓圈</td><td>深色玻璃</td><td>樣式預設（深色霧面玻璃）</td><td>—（進度弧 #FFFFFF）</td><td>#FFFFFF</td><td>#FFFFFF</td><td>#FFFFFF（65% 不透明度）</td><td>軌道＝進度弧色 20%</td></tr>
+    <tr><td>圓圈</td><td>無底板細線</td><td>透明（無底板）</td><td>—（進度弧 #1D1D1F）</td><td>#1D1D1F</td><td>#1D1D1F</td><td>#1D1D1F（65% 不透明度）</td><td>軌道＝進度弧色 20%</td></tr>
+    <tr><td>圓圈</td><td>白卡亮色</td><td>單色 rgba(255,255,255,.88)＋backdrop-filter</td><td>—（進度弧 #FF5A5F）</td><td>#222222</td><td>#222222</td><td>#888888（100% 不透明度）</td><td>軌道＝進度弧色 20%</td></tr>
+  </table>
 </div>
   </div>
 </details>
@@ -617,11 +663,41 @@ var rows = [
   { theme: 7, title: '新款式-圓圈', sub: '每個單位一個圓環進度，環中是數字，環下是單位', text: '季末特價倒數' }
 ];
 
+// Demo 預設組合（只給提案展示用，不是後台欄位）：只套用到該款那一列的三個模組。
+// 控制列有動過的值（文字顏色、時間顏色、背景樣式、進度條色、卡片顏色／透明度）會蓋過預設組合
+var presets = {
+  6: [
+    { name: '經典深炭', bg: null, card: '#272A2F', alpha: 1, tc: '#FFFFFF', fg: '#222222' },
+    { name: '透明玻璃', bg: 'transparent', card: '#14161A', alpha: 0.5, tc: '#FFFFFF', fg: '#1D1D1F', tsh: '0 0 .3em rgba(255,255,255,.8)' },
+    { name: '白卡黑字', bg: 'transparent', card: '#FFFFFF', alpha: 0.92, tc: '#1D1D1F', fg: '#1D1D1F', cshadow: '0 .08em .22em rgba(0,0,0,.5)' }
+  ],
+  7: [
+    { name: '深色玻璃', bg: null, main: '#FFFFFF', tc: '#FFFFFF', fg: '#FFFFFF' },
+    { name: '無底板細線', bg: 'transparent', main: '#1D1D1F', tc: '#1D1D1F', fg: '#1D1D1F' },
+    { name: '白卡亮色', bg: 'rgba(255,255,255,.88)', main: '#FF5A5F', tc: '#222222', fg: '#222222', lc: '#888888', lop: 1 }
+  ]
+};
+var curPreset = { 6: 0, 7: 0 };
+
 function build() {
   var grid = document.getElementById('grid');
   rows.forEach(function (r) {
     var t = document.createElement('div'); t.className = 'rowtitle';
     t.innerHTML = r.title + '<small>' + r.sub + '</small>';
+    if (presets[r.theme]) {
+      var ps = document.createElement('span'); ps.className = 'presets';
+      presets[r.theme].forEach(function (p, i) {
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'pbtn' + (i === curPreset[r.theme] ? ' on' : ''); b.textContent = p.name;
+        b.onclick = function () {
+          curPreset[r.theme] = i;
+          Array.prototype.forEach.call(ps.querySelectorAll('.pbtn'), function (x, j) { x.classList.toggle('on', j === i); });
+          applyControls();
+        };
+        ps.appendChild(b);
+      });
+      var note = document.createElement('small'); note.textContent = 'Demo 快速切換，非後台欄位'; ps.appendChild(note);
+      t.appendChild(ps);
+    }
     grid.appendChild(t);
     sizes.forEach(function (s) {
       var cell = document.createElement('div'); cell.className = 'cell';
@@ -642,14 +718,25 @@ function applyControls() {
   mods.forEach(function (m) {
     if (!m.theme) return; // 現有樣式維持原樣
     m.box.className = 'countdown-box theme-' + m.theme + ' ui-align-' + h + ' v-' + v;
+    var pr = presets[m.theme] ? presets[m.theme][curPreset[m.theme]] : null; // Demo 預設組合（只有翻牌、圓圈兩列有）
     m.box.style.setProperty('--c' + m.theme, color);
-    if (m.theme === 7 && !mainTouched) m.box.style.removeProperty('--c7'); // 圓圈款預設色另訂（#FFFFFF），動過色票才覆蓋
-    // 文字顏色、時間顏色：沿用現有欄位 textColor / timeColor，三款新樣式共用；動過色票才覆蓋樣式預設
-    if (colorTouched.fg) m.box.style.setProperty('--fg', document.getElementById('fgColor').value); else m.box.style.removeProperty('--fg');
-    if (colorTouched.tc) m.box.style.setProperty('--tc', document.getElementById('tcColor').value); else m.box.style.removeProperty('--tc');
-    // 背景樣式：樣式預設／透明／單色（色票＋透明度）／漸層（CSS 語法）
+    if (m.theme === 7 && !mainTouched) { // 圓圈款預設色另訂（#FFFFFF），動過色票才覆蓋；沒動過就用預設組合的進度弧色
+      if (pr && pr.main) m.box.style.setProperty('--c7', pr.main); else m.box.style.removeProperty('--c7');
+    }
+    // 文字顏色、時間顏色：沿用現有欄位 textColor / timeColor，三款新樣式共用；動過色票才覆蓋樣式預設（其次是預設組合）
+    if (colorTouched.fg) m.box.style.setProperty('--fg', document.getElementById('fgColor').value);
+    else if (pr && pr.fg) m.box.style.setProperty('--fg', pr.fg); else m.box.style.removeProperty('--fg');
+    if (colorTouched.tc) m.box.style.setProperty('--tc', document.getElementById('tcColor').value);
+    else if (pr && pr.tc) m.box.style.setProperty('--tc', pr.tc); else m.box.style.removeProperty('--tc');
+    // 預設組合專用的細項：標題／單位光暈、單位顏色與不透明度、卡片外陰影
+    ['tsh', 'lc', 'lop', 'cshadow'].forEach(function (k) {
+      if (pr && pr[k] !== undefined) m.box.style.setProperty('--' + k, pr[k]); else m.box.style.removeProperty('--' + k);
+    });
+    // 背景樣式：樣式預設／透明／單色（色票＋透明度）／漸層（CSS 語法）；選「樣式預設」時才看預設組合
     var bg = getBgValue();
+    if (bg === null && pr && pr.bg) bg = pr.bg;
     if (bg === null) m.box.style.removeProperty('--bgc'); else m.box.style.setProperty('--bgc', bg);
+    if (m.theme === 6) applyCard(m.box, pr);
     m.box.classList.toggle('bg-clear', bg === 'transparent');
   });
   // 對照框：高度取同尺寸「現有樣式」方塊實際高度，位置跟隨目前水平／垂直設定
@@ -693,6 +780,24 @@ function applyControls() {
   });
 }
 
+// 翻牌卡片顏色與透明度：客戶只選一個顏色，上半略亮、下半略暗的淡漸層與兩側缺口色由程式推算，再套透明度。
+// 倍率取自原本寫死的 #272A2F 色票（上 #2E3238→#272A2F、下 #232629→#1D1F23、缺口 #101215）
+function shadeRgba(hex, k, a) {
+  var c = [1, 3, 5].map(function (i) { return Math.max(0, Math.min(255, Math.round(parseInt(hex.substr(i, 2), 16) * k))); });
+  return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')';
+}
+function applyCard(box, pr) {
+  var hex = cardTouched.color ? document.getElementById('cardColor').value : (pr && pr.card) || '#272a2f';
+  var a = cardTouched.alpha ? parseFloat(document.getElementById('cardAlpha').value) : (pr && pr.alpha !== undefined ? pr.alpha : 1);
+  a = isNaN(a) ? 1 : Math.max(0, Math.min(1, a));
+  box.style.setProperty('--ct1', shadeRgba(hex, 1.19, a));
+  box.style.setProperty('--ct2', shadeRgba(hex, 1, a));
+  box.style.setProperty('--cb1', shadeRgba(hex, 0.895, a));
+  box.style.setProperty('--cb2', shadeRgba(hex, 0.744, a));
+  box.style.setProperty('--cn', shadeRgba(hex, 0.42, a));
+  box.classList.toggle('translucent', a < 1); // 半透明才啟用「同一區域只露一層」與靜態半片的 backdrop-filter
+}
+
 // 取輸入值的第一個「字」（用 Intl.Segmenter 才不會把 👍🏽、👨‍👩‍👧 這類組合 emoji 拆壞）
 function firstGrapheme(str) {
   str = (str || '').trim();
@@ -733,9 +838,12 @@ document.querySelectorAll('.panel select,.panel input').forEach(function (x) { x
 var colorTouched = { fg: false, tc: false };
 document.getElementById('fgColor').addEventListener('input', function () { colorTouched.fg = true; applyControls(); });
 document.getElementById('tcColor').addEventListener('input', function () { colorTouched.tc = true; applyControls(); });
+var cardTouched = { color: false, alpha: false }; // 卡片顏色、透明度：動過才蓋過預設組合
+document.getElementById('cardColor').addEventListener('input', function () { cardTouched.color = true; applyControls(); });
+document.getElementById('cardAlpha').addEventListener('input', function () { cardTouched.alpha = true; applyControls(); });
 var mainTouched = false; // 進度條色：圓圈款動過色票才覆蓋其預設色
 document.getElementById('mainColor').addEventListener('input', function () { mainTouched = true; applyControls(); });
-document.getElementById('colorReset').onclick = function () { colorTouched = { fg: false, tc: false }; mainTouched = false; applyControls(); };
+document.getElementById('colorReset').onclick = function () { colorTouched = { fg: false, tc: false }; mainTouched = false; cardTouched = { color: false, alpha: false }; applyControls(); };
 ['bgColor', 'bgAlpha', 'bgGrad'].forEach(function (id) { document.getElementById(id).addEventListener('input', applyControls); });
 document.querySelectorAll('input[name=bgMode]').forEach(function (r) { r.addEventListener('change', applyControls); });
 
