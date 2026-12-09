@@ -99,6 +99,54 @@ th{background:#f0f2f5}
 .module-countdown .theme-4 .mq-unit{fill:var(--fg,#fff);font-size:.85em}
 .module-countdown .theme-4 .mq-sep{fill:var(--fg,#fff);opacity:.6}
 
+/* ---------- 新款式-翻牌（theme-6）／新款式-圓圈（theme-7）----------
+   兩款共同：方塊寬 64%（示意值，待確認），高度依內容（不鎖現有 UI 高度），不要冒號，內距一律用 em */
+.module-countdown .theme-6,.module-countdown .theme-7{width:64%;padding:.7em .6em .6em;border:0;border-radius:.6em;text-align:center;overflow:visible}
+.module-countdown .theme-6{background:var(--bgc,rgba(0,0,0,.35))}
+.module-countdown .theme-7{background:var(--bgc,rgba(30,40,90,.85))}
+.module-countdown .theme-6 .countdown-text,.module-countdown .theme-7 .countdown-text{color:var(--fg,#fff)!important;font-size:.6em;letter-spacing:.05em;border-bottom:0;padding:0;margin:0 0 .6em}
+.module-countdown .theme-6 .countdown-clock,.module-countdown .theme-7 .countdown-clock{grid-template-columns:repeat(4,1fr);column-gap:.3em}
+.module-countdown .theme-6 .separator,.module-countdown .theme-7 .separator{display:none}
+.module-countdown .theme-6 .clock-container,.module-countdown .theme-7 .clock-container{align-items:center;gap:.3em}
+.module-countdown .theme-6 .label,.module-countdown .theme-7 .label{color:var(--fg,#fff)!important;font-size:.5em!important;line-height:1}
+/* 翻牌：每一位數一張卡片（上下兩半，中間細分隔線）。.top／.bot 是靜態上下半，.ff 是翻動的上半片，.fb 是落下的下半片 */
+.module-countdown .theme-6 .time{display:flex;gap:.12em;font-size:1em!important}
+.module-countdown .fc{position:relative;display:block;width:1.15em;height:1.6em;border-radius:.15em;background:rgba(255,255,255,.18)}
+.module-countdown .fc::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,.4);z-index:5}
+.module-countdown .fc .h{position:absolute;left:0;width:100%;height:50%;overflow:hidden;backface-visibility:hidden}
+.module-countdown .fc .h.t{top:0;border-radius:.15em .15em 0 0}
+.module-countdown .fc .h.b{bottom:0;border-radius:0 0 .15em .15em}
+.module-countdown .fc .h b{position:absolute;left:0;width:100%;height:200%;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:800;font-variant-numeric:tabular-nums;line-height:1;color:var(--tc,#fff)}
+.module-countdown .fc .h.t b{top:0}
+.module-countdown .fc .h.b b{bottom:0}
+.module-countdown .fc .flap{display:none;background:rgba(255,255,255,.18);z-index:3}
+.module-countdown .fc.flip .flap{display:block}
+.module-countdown .fc .ff{transform-origin:50% 100%}
+.module-countdown .fc .fb{transform-origin:50% 0}
+.module-countdown .fc.flip .ff{animation:fc-ff .17s ease-in forwards}
+.module-countdown .fc.flip .fb{animation:fc-fb .17s ease-out .17s both}
+.module-countdown .fc.flip .top b{animation:fc-hold-t .17s steps(1,end)}
+.module-countdown .fc.flip .bot b{animation:fc-hold-b .17s steps(1,end) forwards}
+@keyframes fc-ff{from{transform:perspective(8em) rotateX(0)}to{transform:perspective(8em) rotateX(-90deg)}}
+@keyframes fc-fb{from{transform:perspective(8em) rotateX(90deg)}to{transform:perspective(8em) rotateX(0)}}
+@keyframes fc-hold-t{from{visibility:hidden}to{visibility:hidden}}
+@keyframes fc-hold-b{from{visibility:visible}to{visibility:hidden}}
+/* 圓圈：SVG 圓環，軌道＋進度弧（stroke-dasharray），從 12 點鐘方向順時針；環中央數字，環下方單位 */
+.module-countdown .theme-7{--main:var(--c7,#fff)}
+.module-countdown .theme-7 .time{position:relative;display:block;width:2.7em;height:2.7em;font-size:1em!important}
+.module-countdown .theme-7 .rg{position:absolute;left:0;top:0;width:100%;height:100%}
+.module-countdown .theme-7 .rg-track{fill:none;stroke:rgba(255,255,255,.25);stroke-width:4}
+.module-countdown .theme-7 .rg-arc{fill:none;stroke:var(--main);stroke-width:4;stroke-dasharray:106.814;stroke-dashoffset:106.814}
+.module-countdown .theme-7 .rg-num{position:absolute;left:0;top:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.8em;font-variant-numeric:tabular-nums;color:var(--tc,#fff)}
+/* 640x960 直式：圓圈 2×2；970x250 橫幅：縮小卡片與圓環，避免超出廣告高度 */
+.module-countdown.portrait .theme-7 .countdown-clock{grid-template-columns:repeat(2,1fr);row-gap:.6em}
+.module-countdown.portrait .theme-7 .time{width:3em;height:3em}
+.module-countdown.wide .theme-6,.module-countdown.wide .theme-7{padding:.4em .6em .4em}
+.module-countdown.wide .theme-6 .fc{width:.8em;height:1.1em}
+.module-countdown.wide .theme-7 .time{width:1.5em;height:1.5em}
+.module-countdown.wide .theme-6 .countdown-text,.module-countdown.wide .theme-7 .countdown-text{font-size:.5em;margin-bottom:.3em}
+.module-countdown.wide .theme-6 .clock-container,.module-countdown.wide .theme-7 .clock-container{gap:.15em}
+
 /* 背景選「透明」時拿掉方塊陰影 */
 .module-countdown .countdown-box.bg-clear{box-shadow:none!important}
 
@@ -194,7 +242,7 @@ body.show-ghost .module-countdown .ui-ghost{display:block}
     透明度 <input type="number" id="bgAlpha" min="0" max="1" step="0.1" value="1" style="width:56px"> <small style="color:#888">0 完全透明～1 不透明</small></span>
   <span id="gradBox" style="flex-basis:100%"><textarea id="bgGrad" rows="2" style="width:100%;max-width:640px;font-size:12px">background: linear-gradient(0deg,rgba(42, 123, 155, 1) 0%, rgba(87, 199, 133, 1) 50%, rgba(237, 221, 83, 1) 100%);</textarea>
     <small id="gradMsg" style="color:#888">貼上 CSS 漸層語法，格式同 Post Lite「漸層樣式」欄位</small></span>
-  <label>進度條色（新款式-進度條） <input type="color" id="mainColor" value="#7b61ff"></label>
+  <label>進度條色（進度條、圓圈） <input type="color" id="mainColor" value="#7b61ff"></label>
   <label>進度條 emoji（新款式-進度條） <input type="text" id="runnerEmoji" value="🛒" style="width:60px" placeholder="留空＝不顯示"></label>
   <label><input type="checkbox" id="safeOn"> 顯示現有 UI 大小（比對用）</label>
   <button id="endBtn">模擬倒數結束（3 秒後）</button>
@@ -219,19 +267,19 @@ body.show-ghost .module-countdown .ui-ghost{display:block}
   <div class="fe-body">
 <h2>規格標註（給前端）</h2>
 <table class="spec">
-  <tr><th>項目</th><th>現有款式</th><th>現有款式-微調</th><th>新款式-進度條</th></tr>
-  <tr><td>方塊寬度、外距</td><td>40%、4%</td><td>40%、4%（同現有）</td><td>40%、4%（同現有）</td></tr>
-  <tr><td>高度</td><td>依內容</td><td>同現有</td><td>鎖定為現有 UI 高度，內容垂直置中</td></tr>
-  <tr><td>左右內距</td><td>—</td><td>同現有</td><td>.65em</td></tr>
-  <tr><td>背景</td><td>rgba(0,0,0,.8)＋灰框，寫死</td><td>吃「背景樣式」，預設同現有</td><td>吃「背景樣式」，預設白色卡片＋陰影</td></tr>
-  <tr><td>圓角</td><td>4px</td><td>4px</td><td>0.6em</td></tr>
-  <tr><td>標題</td><td>.75em，文字顏色</td><td>同現有，文字顏色</td><td>.5em，文字顏色（預設 #888）</td></tr>
-  <tr><td>數字與冒號</td><td>.75em，時間顏色</td><td>同現有，時間顏色</td><td>.92em 粗體，時間顏色（預設 #333）</td></tr>
-  <tr><td>單位（天時分秒）</td><td>.4em 半透明白</td><td>同現有</td><td>.4em，文字顏色（預設 #888，同標題）</td></tr>
-  <tr><td>動畫</td><td>無</td><td>無</td><td>進度條由空到滿＝本分鐘已過秒數÷60，逐幀更新、每分鐘循環，結束為滿格；🛒（白色圓形底）貼在填滿末端往右跑</td></tr>
-  <tr><td>位置</td><td>水平：左／中／右</td><td colspan="2">水平：左／中／右；垂直：上／中／下</td></tr>
-  <tr><td>可自訂</td><td>文字顏色、時間顏色、水平位置</td><td>背景樣式、文字顏色、時間顏色、水平／垂直位置</td><td>同左，另加進度條顏色、進度條 emoji（1 個字，留空不顯示）</td></tr>
-  <tr><td>倒數結束</td><td>停在最後一次更新值</td><td colspan="2">強制寫入 00:00:00:00 再停止</td></tr>
+  <tr><th>項目</th><th>現有款式</th><th>現有款式-微調</th><th>新款式-進度條</th><th>新款式-翻牌</th><th>新款式-圓圈</th></tr>
+  <tr><td>方塊寬度、外距</td><td>40%、4%</td><td>40%、4%（同現有）</td><td>40%、4%（同現有）</td><td>64%、4%（示意，待確認）</td><td>64%、4%（示意，待確認）</td></tr>
+  <tr><td>高度</td><td>依內容</td><td>同現有</td><td>鎖定為現有 UI 高度，內容垂直置中</td><td>依內容（不鎖現有 UI 高度）</td><td>依內容（不鎖現有 UI 高度）；640x960 為 2×2 排列，較高</td></tr>
+  <tr><td>左右內距</td><td>—</td><td>同現有</td><td>.65em</td><td>左右 .6em，上 .7em、下 .6em</td><td>左右 .6em，上 .7em、下 .6em</td></tr>
+  <tr><td>背景</td><td>rgba(0,0,0,.8)＋灰框，寫死</td><td>吃「背景樣式」，預設同現有</td><td>吃「背景樣式」，預設白色卡片＋陰影</td><td>吃「背景樣式」，預設 rgba(0,0,0,.35) 淡深色，無框</td><td>吃「背景樣式」，預設 rgba(30,40,90,.85) 深藍，無框</td></tr>
+  <tr><td>圓角</td><td>4px</td><td>4px</td><td>0.6em</td><td>0.6em（卡片 .15em）</td><td>0.6em</td></tr>
+  <tr><td>標題</td><td>.75em，文字顏色</td><td>同現有，文字顏色</td><td>.5em，文字顏色（預設 #888）</td><td>.6em，文字顏色（預設 #FFFFFF），無底線</td><td>.6em，文字顏色（預設 #FFFFFF），無底線</td></tr>
+  <tr><td>數字與冒號</td><td>.75em，時間顏色</td><td>同現有，時間顏色</td><td>.92em 粗體，時間顏色（預設 #333）</td><td>每位數一張卡片（寬 1.15em、高 1.6em，橫幅 .8em、1.1em），1em 粗體、系統字型 tabular-nums，時間顏色（預設 #FFFFFF）；無冒號；卡片底固定 rgba(255,255,255,.18)，中間 1px 分隔線</td><td>圓環中央 .8em 粗體，時間顏色（預設 #FFFFFF）；無冒號；環直徑 2.7em（640x960 為 3em，橫幅 1.5em）</td></tr>
+  <tr><td>單位（天時分秒）</td><td>.4em 半透明白</td><td>同現有</td><td>.4em，文字顏色（預設 #888，同標題）</td><td>.5em，文字顏色（預設 #FFFFFF，同標題）</td><td>.5em，文字顏色（預設 #FFFFFF，同標題），在圓環下方</td></tr>
+  <tr><td>動畫</td><td>無</td><td>無</td><td>進度條由空到滿＝本分鐘已過秒數÷60，逐幀更新、每分鐘循環，結束為滿格；🛒（白色圓形底）貼在填滿末端往右跑</td><td>數字變動時只有那一位翻：上半片以 rotateX 往下翻，約 0.34 秒（前後半段各 0.17 秒），露出新數字</td><td>進度弧從 12 點鐘方向順時針；秒＝剩餘秒÷60（逐幀平滑）、分＝剩餘分÷60、時＝剩餘時÷24、天＝剩餘天數÷30（上限滿格，待確認：天數沒有天然上限）</td></tr>
+  <tr><td>位置</td><td>水平：左／中／右</td><td colspan="4">水平：左／中／右；垂直：上／中／下</td></tr>
+  <tr><td>可自訂</td><td>文字顏色、時間顏色、水平位置</td><td>背景樣式、文字顏色、時間顏色、水平／垂直位置</td><td>同左，另加進度條顏色、進度條 emoji（1 個字，留空不顯示）</td><td>背景樣式、文字顏色、時間顏色、水平／垂直位置</td><td>背景樣式、文字顏色、時間顏色、水平／垂直位置，另加進度條顏色（圓環弧線，預設 #FFFFFF）</td></tr>
+  <tr><td>倒數結束</td><td>停在最後一次更新值</td><td colspan="4">強制寫入 00:00:00:00 再停止；圓圈款圓環全空，翻牌款翻到 00 後停住</td></tr>
 </table>
 <h2>新款式-跑馬燈邊框 規格（不受現有 UI 範圍限制）</h2>
 <table class="spec">
@@ -273,16 +321,16 @@ body.show-ghost .module-countdown .ui-ghost{display:block}
   <h3>各款預設顏色（已確認：採用 Demo 目前配色）</h3>
   <p>切換款式時，下列欄位自動帶入該款預設值；客戶改過後以客戶設定為準。</p>
   <table class="spec" style="max-width:900px">
-    <tr><th>項目</th><th>對應欄位</th><th>現有款式-微調</th><th>新款式-進度條</th><th>新款式-跑馬燈邊框</th></tr>
-    <tr><td>背景（樣式預設）</td><td>背景樣式</td><td>rgba(0,0,0,.8)＋灰框 rgba(151,151,151,.6)</td><td>#FFFFFF 白卡＋陰影 0 .25em .7em rgba(0,0,0,.18)</td><td>色帶 rgba(20,20,20,.9)</td></tr>
-    <tr><td>標題文字</td><td>文字顏色 textColor</td><td>#FEFFFF</td><td>#888888</td><td>#FFFFFF</td></tr>
-    <tr><td>天時分秒單位</td><td>文字顏色 textColor</td><td>rgba(255,255,255,.5)（固定）</td><td>#888888（同標題）</td><td>#FFFFFF，字級為數字 85%</td></tr>
-    <tr><td>數字</td><td>時間顏色 timeColor</td><td>#F45450</td><td>#333333</td><td>#FFD400</td></tr>
-    <tr><td>冒號／分隔</td><td>時間顏色 timeColor</td><td>同數字 #F45450</td><td>同數字 #333333</td><td>✦ #FFFFFF 60% 透明（跟文字顏色）</td></tr>
-    <tr><td>進度條填滿</td><td>進度條顏色 progressColor</td><td>—</td><td>#7B61FF</td><td>—</td></tr>
-    <tr><td>進度條軌道</td><td>固定</td><td>—</td><td>#E6E6EE</td><td>—</td></tr>
-    <tr><td>emoji 圓形底</td><td>固定</td><td>—</td><td>#FFFFFF＋細陰影</td><td>—</td></tr>
-    <tr><td>素材內縮留白</td><td>固定</td><td>—</td><td>—</td><td>#EBEBE9</td></tr>
+    <tr><th>項目</th><th>對應欄位</th><th>現有款式-微調</th><th>新款式-進度條</th><th>新款式-跑馬燈邊框</th><th>新款式-翻牌</th><th>新款式-圓圈</th></tr>
+    <tr><td>背景（樣式預設）</td><td>背景樣式</td><td>rgba(0,0,0,.8)＋灰框 rgba(151,151,151,.6)</td><td>#FFFFFF 白卡＋陰影 0 .25em .7em rgba(0,0,0,.18)</td><td>色帶 rgba(20,20,20,.9)</td><td>rgba(0,0,0,.35)，無框</td><td>rgba(30,40,90,.85)，無框</td></tr>
+    <tr><td>標題文字</td><td>文字顏色 textColor</td><td>#FEFFFF</td><td>#888888</td><td>#FFFFFF</td><td>#FFFFFF</td><td>#FFFFFF</td></tr>
+    <tr><td>天時分秒單位</td><td>文字顏色 textColor</td><td>rgba(255,255,255,.5)（固定）</td><td>#888888（同標題）</td><td>#FFFFFF，字級為數字 85%</td><td>#FFFFFF（同標題）</td><td>#FFFFFF（同標題）</td></tr>
+    <tr><td>數字</td><td>時間顏色 timeColor</td><td>#F45450</td><td>#333333</td><td>#FFD400</td><td>#FFFFFF</td><td>#FFFFFF</td></tr>
+    <tr><td>冒號／分隔</td><td>時間顏色 timeColor</td><td>同數字 #F45450</td><td>同數字 #333333</td><td>✦ #FFFFFF 60% 透明（跟文字顏色）</td><td>無冒號</td><td>無冒號</td></tr>
+    <tr><td>進度條填滿</td><td>進度條顏色 progressColor</td><td>—</td><td>#7B61FF</td><td>—</td><td>—</td><td>#FFFFFF（圓環進度弧）</td></tr>
+    <tr><td>進度條軌道</td><td>固定</td><td>—</td><td>#E6E6EE</td><td>—</td><td>—</td><td>rgba(255,255,255,.25)（固定，圓環軌道）</td></tr>
+    <tr><td>emoji 圓形底</td><td>固定</td><td>—</td><td>#FFFFFF＋細陰影</td><td>—</td><td>—</td><td>—</td></tr>
+    <tr><td>素材內縮留白</td><td>固定</td><td>—</td><td>—</td><td>#EBEBE9</td><td>—</td><td>—</td></tr>
   </table>
   <p>進度條款的標題與天時分秒單位共用「文字顏色」欄位，同色顯示（已確認）。</p>
 
@@ -326,6 +374,30 @@ body.show-ghost .module-countdown .ui-ghost{display:block}
     <li>無縫接合：每組文字補間距，讓「N 組長度＝一圈周長」；N 第一次計算後固定。</li>
     <li>素材維持滿版，<b>不縮放、不裁切</b>（已確認）。等比縮小會在上下或左右露出空白，非等比則會裁切，所以改由上稿規範讓客戶避開：四邊色帶範圍內不要放文字、價格、Logo、人臉。色帶寬度＝min(寬 5%, 高 10%)：640x320＝32px、640x960＝32px、970x250＝25px。</li>
     <li>底邊文字上下顛倒：可以接受（已確認）。</li>
+  </ul>
+
+  <h3>新款式-翻牌</h3>
+  <ul>
+    <li>實作：每一位數一張卡片，分上下兩半，中間一條細分隔線；數字變動時<b>只有變動的那一位翻</b>：上半片以 <code>rotateX</code> 往下翻（約 0.34 秒），露出新數字，下半片隨後落下。純 CSS 動畫，不用函式庫。</li>
+    <li>沿用 <code>.countdown-box</code> 結構（標題＋天時分秒），吃現有的水平／垂直位置、背景樣式、文字顏色、時間顏色；不要冒號。</li>
+    <li>方塊寬度 64% 為示意值，不鎖現有 UI 高度、依內容。<span class="note">待確認：實際寬度與是否接受超出現有 UI 範圍。</span></li>
+    <li>字型：系統字型＋<code>font-variant-numeric: tabular-nums</code>，數字粗體，不嵌字型。<span class="note">待確認：若要像參考圖的窄體字，需另嵌字型，要評估 zip 大小與授權。</span></li>
+    <li>卡片底色固定 <code>rgba(255,255,255,.18)</code>；時間顏色管數字，文字顏色管標題與天時分秒單位。</li>
+    <li>天數超過 99 時的顯示方式（第三位數）<span class="note">待確認</span>，Demo 只畫兩位。</li>
+    <li>倒數結束：強制寫入 00 並停住，不再翻動。</li>
+    <li>開啟影片背景時，右下角音量鈕（<code>right/bottom 10px</code>）可能與方塊重疊，<span class="note">待確認</span>。</li>
+  </ul>
+
+  <h3>新款式-圓圈</h3>
+  <ul>
+    <li>實作：每個單位一個 SVG 圓環（軌道＋進度弧，<code>stroke-dasharray</code>＋<code>stroke-dashoffset</code>），從 12 點鐘方向順時針；環中央是數字，環下方是單位。</li>
+    <li>比例：秒＝剩餘秒 ÷ 60、分＝剩餘分 ÷ 60、時＝剩餘時 ÷ 24、天＝剩餘天數 ÷ 30（上限滿格）。<span class="note">待確認：天數沒有天然上限，30 天為示意值。</span></li>
+    <li>秒的弧用 <code>requestAnimationFrame</code> 逐幀平滑更新，只改 <code>stroke-dashoffset</code>，不觸發版面重排；天、時、分每秒更新一次。</li>
+    <li>進度弧顏色共用「進度條顏色」欄位，但圓圈款預設為 <code>#FFFFFF</code>；軌道固定 <code>rgba(255,255,255,.25)</code>，不開放設定。</li>
+    <li>方塊寬度 64% 為示意值，高度依內容。<span class="note">待確認。</span></li>
+    <li>640x960 直式尺寸四個圓排成 2×2；其他尺寸排一列。</li>
+    <li>倒數結束：數字 00，圓環全空。</li>
+    <li>開啟影片背景時，右下角音量鈕（<code>right/bottom 10px</code>）可能與方塊重疊，<span class="note">待確認</span>。</li>
   </ul>
 </div>
   </div>
@@ -393,9 +465,72 @@ function createModule(opt) {
     mq = buildMarquee(box, opt.dispW, opt.dispW * opt.h / opt.w, opt.text, opt.dispW / opt.w);
     // 素材維持滿版（不縮放、不裁切），由客戶依廣告規範把重要內容避開四邊色帶
   }
+  var fl = null, rg = null;
+  if (opt.w / opt.h > 2.5) el.classList.add('wide');
+  if (opt.h > opt.w) el.classList.add('portrait');
+  if (opt.theme === 6) fl = buildFlip(refs);
+  if (opt.theme === 7) rg = buildRing(refs);
   el.appendChild(box);
-  var ghost = document.createElement('div'); ghost.className = 'countdown-box ui-ghost'; el.appendChild(ghost);
-  return { el: el, box: box, track: track, fill: fill, runner: runner, mq: mq, tw: 0, ghost: ghost, refs: refs, theme: opt.theme, sizeIdx: opt.sizeIdx };
+  var ghost =document.createElement('div'); ghost.className = 'countdown-box ui-ghost'; el.appendChild(ghost);
+  return { el: el, box: box, track: track, fill: fill, runner: runner, mq: mq, fl: fl, rg: rg, tw: 0, ghost: ghost, refs: refs, theme: opt.theme, sizeIdx: opt.sizeIdx };
+}
+
+// ===== 新款式-翻牌 =====
+// 一張卡片＝上半（新數字，翻完才顯示）＋下半（舊數字，翻到一半才隱藏）＋翻動的上半片（舊數字）＋落下的下半片（新數字）
+function makeCard() {
+  var el = document.createElement('span'); el.className = 'fc';
+  el.innerHTML = '<span class="h t top"><b></b></span><span class="h b bot"><b></b></span>' +
+                 '<span class="h t flap ff"><b></b></span><span class="h b flap fb"><b></b></span>';
+  var bs = el.querySelectorAll('b');
+  return { el: el, top: bs[0], bot: bs[1], ff: bs[2], fb: bs[3], cur: null, timer: 0 };
+}
+function finishFlip(c) { c.timer = 0; c.bot.textContent = c.cur; c.el.classList.remove('flip'); }
+// 只有數字變動的那一張會翻；第一次寫入不翻
+function setCard(c, v) {
+  if (c.cur === v) return;
+  if (c.cur === null) { c.top.textContent = c.bot.textContent = v; c.cur = v; return; }
+  if (c.timer) { clearTimeout(c.timer); finishFlip(c); }
+  c.top.textContent = v; c.ff.textContent = c.cur; c.fb.textContent = v;
+  c.el.classList.remove('flip'); void c.el.offsetWidth; c.el.classList.add('flip');
+  c.cur = v;
+  c.timer = setTimeout(function () { finishFlip(c); }, 380);
+}
+function buildFlip(refs) {
+  var fl = {};
+  Object.keys(refs).forEach(function (k) {
+    var t = refs[k]; t.innerHTML = '';
+    fl[k] = [makeCard(), makeCard()];
+    fl[k].forEach(function (c) { t.appendChild(c.el); });
+  });
+  return fl;
+}
+function updateFlip(m, d) {
+  var v = { d: pad(d.day), h: pad(d.hour), m: pad(d.minute), s: pad(d.second) };
+  Object.keys(m.fl).forEach(function (k) {
+    setCard(m.fl[k][0], v[k].charAt(0)); setCard(m.fl[k][1], v[k].charAt(1));
+  });
+}
+
+// ===== 新款式-圓圈 =====
+var RING_C = 106.814; // 圓周長：2π × 半徑 17（viewBox 40）
+function buildRing(refs) {
+  var rg = {};
+  Object.keys(refs).forEach(function (k) {
+    var t = refs[k];
+    t.innerHTML = '<svg class="rg" viewBox="0 0 40 40"><circle class="rg-track" cx="20" cy="20" r="17"/>' +
+                  '<circle class="rg-arc" cx="20" cy="20" r="17" transform="rotate(-90 20 20)"/></svg><span class="rg-num"></span>';
+    rg[k] = { arc: t.querySelector('.rg-arc'), num: t.querySelector('.rg-num') };
+  });
+  return rg;
+}
+function setRing(r, ratio) { r.arc.style.strokeDashoffset = RING_C * (1 - Math.max(0, Math.min(1, ratio))); }
+// 每秒：寫數字，更新天、時、分的弧；秒的弧由 frame() 逐幀更新
+function updateRing(m, d) {
+  m.rg.d.num.textContent = pad(d.day); m.rg.h.num.textContent = pad(d.hour);
+  m.rg.m.num.textContent = pad(d.minute); m.rg.s.num.textContent = pad(d.second);
+  setRing(m.rg.d, d.day / 30);   // 天數沒有天然上限：以 30 天為滿格（示意值，待確認）
+  setRing(m.rg.h, d.hour / 24);
+  setRing(m.rg.m, d.minute / 60);
 }
 
 // ===== 新款式-跑馬燈邊框 =====
@@ -463,7 +598,9 @@ var rows = [
   { theme: 0, title: '現有款式', sub: '線上現況，只吃現有欄位（文字顏色、時間顏色、水平位置）', text: '季末特價倒數' },
   { theme: 5, title: '現有款式-微調', sub: '外觀同現有，改吃新的欄位設定（背景樣式、垂直位置等）', text: '季末特價倒數' },
   { theme: 3, title: '新款式-進度條', sub: '白色卡片、秒針進度條、🛒 跟著跑', text: '季末特價倒數' },
-  { theme: 4, title: '新款式-跑馬燈邊框', sub: '倒數文字沿廣告四邊順時針環繞，不受現有 UI 範圍限制', text: '季末特價倒數' }
+  { theme: 4, title: '新款式-跑馬燈邊框', sub: '倒數文字沿廣告四邊順時針環繞，不受現有 UI 範圍限制', text: '季末特價倒數' },
+  { theme: 6, title: '新款式-翻牌', sub: '每位數一張翻牌卡片，數字變動時上半片往下翻', text: '季末特價倒數' },
+  { theme: 7, title: '新款式-圓圈', sub: '每個單位一個圓環進度，環中是數字，環下是單位', text: '季末特價倒數' }
 ];
 
 function build() {
@@ -492,6 +629,7 @@ function applyControls() {
     if (!m.theme) return; // 現有樣式維持原樣
     m.box.className = 'countdown-box theme-' + m.theme + ' ui-align-' + h + ' v-' + v;
     m.box.style.setProperty('--c' + m.theme, color);
+    if (m.theme === 7 && !mainTouched) m.box.style.removeProperty('--c7'); // 圓圈款預設色另訂（#FFFFFF），動過色票才覆蓋
     // 文字顏色、時間顏色：沿用現有欄位 textColor / timeColor，三款新樣式共用；動過色票才覆蓋樣式預設
     if (colorTouched.fg) m.box.style.setProperty('--fg', document.getElementById('fgColor').value); else m.box.style.removeProperty('--fg');
     if (colorTouched.tc) m.box.style.setProperty('--tc', document.getElementById('tcColor').value); else m.box.style.removeProperty('--tc');
@@ -509,6 +647,7 @@ function applyControls() {
   // 新樣式外框高度鎖成與同尺寸現有 UI 相同，並檢查內容有沒有超出範圍
   mods.forEach(function (m) {
     if (!m.theme) return;
+    if (m.theme === 6 || m.theme === 7) { m.box.style.height = ''; return; } // 翻牌、圓圈：高度依內容，不鎖現有 UI 高度
     var old = mods.filter(function (x) { return !x.theme && x.sizeIdx === m.sizeIdx; })[0];
     m.box.style.height = old.box.offsetHeight + 'px';
     m.tw = 0; // 進度條寬度重新量測
@@ -568,6 +707,8 @@ function tick() {
   if (over) d = { day: 0, hour: 0, minute: 0, second: 0 }; // 新邏輯：結束時強制寫入 00:00:00:00
   // 進度條（秒針循環）：目前這一分鐘剩餘的秒數 ÷ 60，每 60 秒重新從滿格開始；倒數結束為 0%
     mods.forEach(function (m) {
+    if (m.theme === 6) { updateFlip(m, d); return; }
+    if (m.theme === 7) { updateRing(m, d); return; }
     m.refs.d.textContent = pad(d.day); m.refs.h.textContent = pad(d.hour);
     m.refs.m.textContent = pad(d.minute); m.refs.s.textContent = pad(d.second);
     if (m.mq) updateMarqueeText(m.mq, d);
@@ -578,7 +719,9 @@ document.querySelectorAll('.panel select,.panel input').forEach(function (x) { x
 var colorTouched = { fg: false, tc: false };
 document.getElementById('fgColor').addEventListener('input', function () { colorTouched.fg = true; applyControls(); });
 document.getElementById('tcColor').addEventListener('input', function () { colorTouched.tc = true; applyControls(); });
-document.getElementById('colorReset').onclick = function () { colorTouched = { fg: false, tc: false }; applyControls(); };
+var mainTouched = false; // 進度條色：圓圈款動過色票才覆蓋其預設色
+document.getElementById('mainColor').addEventListener('input', function () { mainTouched = true; applyControls(); });
+document.getElementById('colorReset').onclick = function () { colorTouched = { fg: false, tc: false }; mainTouched = false; applyControls(); };
 ['bgColor', 'bgAlpha', 'bgGrad'].forEach(function (id) { document.getElementById(id).addEventListener('input', applyControls); });
 document.querySelectorAll('input[name=bgMode]').forEach(function (r) { r.addEventListener('change', applyControls); });
 
@@ -629,6 +772,8 @@ function frame() {
     var half = m.rw / 2, x = Math.min(m.tw - half, Math.max(half, f * m.tw));
     m.runner.style.transform = 'translate3d(' + (x - half) + 'px,0,0)';
   });
+  var sf = left <= 0 ? 0 : (left % 60000) / 60000; // 圓圈款秒的弧：本分鐘剩餘比例（逐幀平滑），倒數結束為空
+  mods.forEach(function (m) { if (m.theme === 7) setRing(m.rg.s, sf); });
   mods.forEach(function (m) { if (m.mq) moveMarquee(m.mq); }); // 跑馬燈邊框
   requestAnimationFrame(frame);
 }
