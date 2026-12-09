@@ -14,6 +14,10 @@ h2{font-size:16px;margin:36px 0 10px}
 .sub{color:#777;font-size:13px;margin-bottom:18px;line-height:1.6}
 .panel{background:#fff;border:1px solid #e3e5e9;border-radius:10px;padding:14px 16px;display:flex;flex-wrap:wrap;gap:18px;align-items:center;font-size:13px;position:sticky;top:0;z-index:50}
 .panel label{display:flex;align-items:center;gap:6px}
+.panel{row-gap:0}
+.panel .pnote{color:#999;font-size:12px}
+.panel .pgrp{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;padding:8px 0 0;margin-top:8px;border-top:1px dashed #e6e8ec}
+.panel .pgrp > b{min-width:104px;font-size:12px;color:#555}
 .panel button{border:1px solid #cfd3da;background:#fff;border-radius:6px;padding:5px 12px;cursor:pointer;font-size:13px}
 .grid{display:grid;grid-template-columns:repeat(3,auto);gap:22px 26px;justify-content:start;margin-top:18px}
 .cell .cap{font-size:12px;color:#777;margin-bottom:6px}
@@ -250,33 +254,55 @@ body.show-ghost .module-countdown .ui-ghost{display:block}
 <!-- 控制列：對應預計新增的後台自訂欄位 -->
 <div class="panel">
   <strong>模擬後台自訂欄位</strong>
-  <label>水平位置
-    <select id="hAlign"><option value="left">置左</option><option value="center">置中</option><option value="right">置右</option></select></label>
-  <label>垂直位置
-    <select id="vAlign"><option value="top">上</option><option value="middle">中</option><option value="bottom">下</option></select></label>
-  <label>文字顏色 <input type="color" id="fgColor" value="#fdf53c"></label>
-  <label>時間顏色 <input type="color" id="tcColor" value="#ffffff"></label>
-  <button id="colorReset">顏色還原樣式預設</button>
-  <span style="flex-basis:100%;height:0"></span>
-  <strong>背景樣式</strong>
-  <label><input type="radio" name="bgMode" value="default" checked> 樣式預設</label>
-  <label><input type="radio" name="bgMode" value="clear"> 透明</label>
-  <label><input type="radio" name="bgMode" value="solid"> 單色</label>
-  <label><input type="radio" name="bgMode" value="gradient"> 漸層</label>
-  <span id="solidBox"> <input type="color" id="bgColor" value="#2b6cb0">
-    透明度 <input type="number" id="bgAlpha" min="0" max="1" step="0.1" value="1" style="width:56px"> <small style="color:#888">0 完全透明～1 不透明</small></span>
-  <span id="gradBox" style="flex-basis:100%"><textarea id="bgGrad" rows="2" style="width:100%;max-width:640px;font-size:12px">background: linear-gradient(0deg,rgba(42, 123, 155, 1) 0%, rgba(87, 199, 133, 1) 50%, rgba(237, 221, 83, 1) 100%);</textarea>
-    <small id="gradMsg" style="color:#888">貼上 CSS 漸層語法，格式同 Post Lite「漸層樣式」欄位</small></span>
-  <label>進度條色（進度條、圓圈） <input type="color" id="mainColor" value="#7b61ff"></label>
-  <label>單位顏色（翻牌、圓圈） <input type="color" id="unitColor" value="#6b6b6b"></label>
-  <label>文字效果（翻牌、圓圈） <select id="textEffect"><option value="none">無</option><option value="glow">白色光暈</option><option value="shadow">黑色陰影</option></select></label>
-  <label>卡片顏色（翻牌） <input type="color" id="cardColor" value="#272a2f"></label>
-  <label>卡片透明度（翻牌） <input type="number" id="cardAlpha" min="0" max="1" step="0.1" value="1" style="width:56px"> <small style="color:#888">0 完全透明～1 不透明</small></label>
-  <label>卡片陰影（翻牌） <select id="cardShadow"><option value="none">無</option><option value="normal" selected>一般</option><option value="strong">加深</option></select></label>
-  <label>進度條 emoji（新款式-進度條） <input type="text" id="runnerEmoji" value="🛒" style="width:60px" placeholder="留空＝不顯示"></label>
-  <label><input type="checkbox" id="safeOn"> 顯示現有 UI 大小（比對用）</label>
-  <button id="endBtn">模擬倒數結束（3 秒後）</button>
-  <button id="resetBtn">重設倒數</button>
+  <small class="pnote">同一個欄位出現在多個區塊時是同一個後台欄位，改任一處都會同步</small>
+  <div class="pgrp">
+    <b>共用</b>
+    <label>水平位置
+      <select id="hAlign"><option value="left">置左</option><option value="center">置中</option><option value="right">置右</option></select></label>
+    <label>垂直位置
+      <select id="vAlign"><option value="top">上</option><option value="middle">中</option><option value="bottom">下</option></select></label>
+    <label>文字顏色 <input type="color" id="fgColor" value="#fdf53c"></label>
+    <label>時間顏色 <input type="color" id="tcColor" value="#ffffff"></label>
+    <button id="colorReset">顏色還原樣式預設</button>
+    <small class="pnote">現有款式只吃水平位置、文字顏色、時間顏色</small>
+  </div>
+  <div class="pgrp">
+    <b>背景樣式</b>
+    <label><input type="radio" name="bgMode" value="default" checked> 樣式預設</label>
+    <label><input type="radio" name="bgMode" value="clear"> 透明</label>
+    <label><input type="radio" name="bgMode" value="solid"> 單色</label>
+    <label><input type="radio" name="bgMode" value="gradient"> 漸層</label>
+    <span id="solidBox"> <input type="color" id="bgColor" value="#2b6cb0">
+      透明度 <input type="number" id="bgAlpha" min="0" max="1" step="0.1" value="1" style="width:56px"> <small style="color:#888">0 完全透明～1 不透明</small></span>
+    <span id="gradBox" style="flex-basis:100%"><textarea id="bgGrad" rows="2" style="width:100%;max-width:640px;font-size:12px">background: linear-gradient(0deg,rgba(42, 123, 155, 1) 0%, rgba(87, 199, 133, 1) 50%, rgba(237, 221, 83, 1) 100%);</textarea>
+      <small id="gradMsg" style="color:#888">貼上 CSS 漸層語法，格式同 Post Lite「漸層樣式」欄位</small></span>
+    <small class="pnote">現有款式不吃</small>
+  </div>
+  <div class="pgrp">
+    <b>新款式-進度條</b>
+    <label>進度條色 <input type="color" id="mainColor" value="#7b61ff"></label>
+    <label>進度條 emoji <input type="text" id="runnerEmoji" value="🛒" style="width:60px" placeholder="留空＝不顯示"></label>
+  </div>
+  <div class="pgrp">
+    <b>新款式-翻牌</b>
+    <label>卡片顏色 <input type="color" id="cardColor" value="#272a2f"></label>
+    <label>卡片透明度 <input type="number" id="cardAlpha" min="0" max="1" step="0.1" value="1" style="width:56px"> <small style="color:#888">0 完全透明～1 不透明</small></label>
+    <label>卡片陰影 <select id="cardShadow"><option value="none">無</option><option value="normal" selected>一般</option><option value="strong">加深</option></select></label>
+    <label>單位顏色 <input type="color" id="unitColor" value="#6b6b6b"></label>
+    <label>文字效果 <select id="textEffect"><option value="none">無</option><option value="glow">白色光暈</option><option value="shadow">黑色陰影</option></select></label>
+  </div>
+  <div class="pgrp">
+    <b>新款式-圓圈</b>
+    <label>圓環顏色 <input type="color" data-mirror="mainColor" value="#7b61ff"> <small style="color:#888">＝進度條色欄位</small></label>
+    <label>單位顏色 <input type="color" data-mirror="unitColor" value="#6b6b6b"></label>
+    <label>文字效果 <select data-mirror="textEffect"><option value="none">無</option><option value="glow">白色光暈</option><option value="shadow">黑色陰影</option></select></label>
+  </div>
+  <div class="pgrp">
+    <b>Demo 工具</b>
+    <label><input type="checkbox" id="safeOn"> 顯示現有 UI 大小（比對用）</label>
+    <button id="endBtn">模擬倒數結束（3 秒後）</button>
+    <button id="resetBtn">重設倒數</button>
+  </div>
 </div>
 
 <div class="grid" id="grid"></div>
@@ -342,6 +368,7 @@ body.show-ghost .module-countdown .ui-ghost{display:block}
   <h3>共通規則</h3>
   <ul>
     <li>舊款式（現有款式）保留，已上線的舊廣告不受影響；新增「款式」欄位切換（欄位名稱暫定 <code>styleType</code>，正式名稱與選項值待前端確認）。</li>
+    <li>欄位缺值時退回該款預設：新平台（JSON Forms）被 <code>dependencies</code> 隱藏的欄位，送出時會從資料中移除。客戶從翻牌切到圓圈後，<code>cardColor</code> 等欄位不會出現在 setting 裡，模組讀不到欄位時一律使用該款預設值，不可假設欄位一定存在。</li>
     <li>倒數結束：強制寫入 <code>00:00:00:00</code> 後再停止計時（現有程式停在最後一次更新值，例如 00:00:00:01）。</li>
     <li>文字顏色、時間顏色：沿用現有欄位 <code>textColor</code> / <code>timeColor</code>，新舊款式共用，不新增欄位。</li>
     <li>切換到新款式時，<b>自動帶入該款的預設色</b>（已確認），預設值見下方「各款預設顏色」表。現有預設時間顏色為紅色 <code>#F45450</code>，新款式不沿用這個紅色。</li>
@@ -469,7 +496,7 @@ body.show-ghost .module-countdown .ui-ghost{display:block}
   "dependencies": { "styleType": "flip" }
 }</pre>
   <ul>
-    <li>單位顏色只控制天時分秒，單位不透明度固定 1；翻牌預設 <code>#6B6B6B</code>，圓圈預設 <code>#A6A8AD</code>（切換款式時帶入各款預設）。<span class="note">多值依賴（flip 或 ring）的寫法待前端確認。</span></li>
+    <li>單位顏色只控制天時分秒，單位不透明度固定 1；翻牌預設 <code>#6B6B6B</code>，圓圈預設 <code>#A6A8AD</code>（切換款式時帶入各款預設）。多值依賴寫成陣列 <code>["flip", "ring"]</code>（表示其中之一），舊 Cr.ED 已有模組這樣用（DCO 的 <code>templateName</code>），轉成新平台 JSON Forms 為 <code>{ "enum": [...] }</code>（已確認）。</li>
     <li>文字效果套用在標題與單位：白色光暈 <code>0 0 .3em rgba(255,255,255,.8)</code>、黑色陰影 <code>0 .05em .2em rgba(0,0,0,.6)</code>；卡片數字的細陰影不受影響。</li>
     <li>卡片陰影：一般 <code>0 .06em .16em rgba(0,0,0,.35)</code>、加深 <code>0 .08em .22em rgba(0,0,0,.5)</code>。</li>
     <li>天數超過 99 時的顯示方式（第三位數）<span class="note">待確認</span>，Demo 只畫兩位。</li>
@@ -485,7 +512,7 @@ body.show-ghost .module-countdown .ui-ghost{display:block}
     <li>進度弧顏色共用「進度條顏色」欄位，但圓圈款預設為 <code>#FFFFFF</code>；軌道＝進度條顏色的 20% 不透明度（<code>color-mix(in srgb, 進度條色 20%, transparent)</code>，不支援時退回 <code>rgba(255,255,255,.2)</code>），不開放設定，淺色與深色進度弧都看得到軌道；環線細（線寬＝直徑 7%）、線端圓頭。</li>
     <li>方塊寬度 40%、外距 4%（同現有 UI），高度依內容；所有尺寸四個圓一律排一列，640x960 高度不超過廣告高度 15%。</li>
     <li>面板為深色霧面玻璃：<code>rgba(17,19,23,.72)</code>＋<code>backdrop-filter: blur(.4em)</code>，需同時寫 <code>-webkit-</code> 前綴；不支援的瀏覽器會退回半透明底色，仍可讀。</li>
-    <li>單位顏色（<code>unitColor</code>）與文字效果（<code>textEffect</code>）和翻牌款共用同一組欄位定義（見「新款式-翻牌」的 schema 範例），<code>dependencies</code> 寫成 <code>styleType</code> 為 <code>flip</code> 或 <code>ring</code>，<span class="note">多值依賴的寫法待前端確認</span>。圓圈預設單位顏色 <code>#A6A8AD</code>，單位不透明度固定 1，不跟標題共用文字顏色。</li>
+    <li>單位顏色（<code>unitColor</code>）與文字效果（<code>textEffect</code>）和翻牌款共用同一組欄位定義（見「新款式-翻牌」的 schema 範例），<code>dependencies</code> 寫成 <code>styleType</code> 為 <code>flip</code> 或 <code>ring</code>，寫法為陣列 <code>["flip", "ring"]</code>（已確認，同上）。圓圈預設單位顏色 <code>#A6A8AD</code>，單位不透明度固定 1，不跟標題共用文字顏色。</li>
     <li>倒數結束：數字 00，圓環全空。</li>
     <li>開啟影片背景時，右下角音量鈕（<code>right/bottom 10px</code>）可能與方塊重疊，<span class="note">待確認</span>。</li>
   </ul>
@@ -899,6 +926,18 @@ document.getElementById('textEffect').addEventListener('input', function () { ef
 document.getElementById('cardShadow').addEventListener('input', function () { shadowTouched = true; applyControls(); });
 var mainTouched = false; // 進度條色：圓圈款動過色票才覆蓋其預設色
 document.getElementById('mainColor').addEventListener('input', function () { mainTouched = true; applyControls(); });
+// 同一個後台欄位出現在多個區塊：data-mirror 的控制項與主控制項雙向同步（主控制項的監聽負責 touched 與套用）
+function syncMirrors() {
+  document.querySelectorAll('[data-mirror]').forEach(function (x) { x.value = document.getElementById(x.getAttribute('data-mirror')).value; });
+}
+document.querySelectorAll('[data-mirror]').forEach(function (x) {
+  x.addEventListener('input', function () {
+    var src = document.getElementById(x.getAttribute('data-mirror'));
+    src.value = x.value;
+    src.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+});
+document.querySelectorAll('.panel input:not([data-mirror]),.panel select:not([data-mirror])').forEach(function (x) { x.addEventListener('input', syncMirrors); });
 document.getElementById('colorReset').onclick = function () { colorTouched = { fg: false, tc: false }; mainTouched = false; cardTouched = { color: false, alpha: false }; unitTouched = effectTouched = shadowTouched = false; applyControls(); };
 ['bgColor', 'bgAlpha', 'bgGrad'].forEach(function (id) { document.getElementById(id).addEventListener('input', applyControls); });
 document.querySelectorAll('input[name=bgMode]').forEach(function (r) { r.addEventListener('change', applyControls); });
