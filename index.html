@@ -111,7 +111,7 @@ th{background:#f0f2f5}
 .module-countdown .theme-6 .label,.module-countdown .theme-7 .label{color:var(--fg,#fff)!important;font-size:.5em!important;line-height:1}
 /* 翻牌：每一位數一張卡片（上下兩半，中間細分隔線）。.top／.bot 是靜態上下半，.ff 是翻動的上半片，.fb 是落下的下半片 */
 .module-countdown .theme-6 .time{display:flex;gap:.12em;font-size:1em!important}
-.module-countdown .fc{position:relative;display:block;width:1.15em;height:1.6em;border-radius:.15em;background:rgba(255,255,255,.18)}
+.module-countdown .fc{position:relative;display:block;width:1.15em;height:1.6em;border-radius:.15em;background:#2b2f36}
 .module-countdown .fc::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,.4);z-index:5}
 .module-countdown .fc .h{position:absolute;left:0;width:100%;height:50%;overflow:hidden;backface-visibility:hidden}
 .module-countdown .fc .h.t{top:0;border-radius:.15em .15em 0 0}
@@ -119,7 +119,7 @@ th{background:#f0f2f5}
 .module-countdown .fc .h b{position:absolute;left:0;width:100%;height:200%;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:800;font-variant-numeric:tabular-nums;line-height:1;color:var(--tc,#fff)}
 .module-countdown .fc .h.t b{top:0}
 .module-countdown .fc .h.b b{bottom:0}
-.module-countdown .fc .flap{display:none;background:rgba(255,255,255,.18);z-index:3}
+.module-countdown .fc .flap{display:none;background:#2b2f36;z-index:3}
 .module-countdown .fc.flip .flap{display:block}
 .module-countdown .fc .ff{transform-origin:50% 100%}
 .module-countdown .fc .fb{transform-origin:50% 0}
@@ -274,7 +274,7 @@ body.show-ghost .module-countdown .ui-ghost{display:block}
   <tr><td>背景</td><td>rgba(0,0,0,.8)＋灰框，寫死</td><td>吃「背景樣式」，預設同現有</td><td>吃「背景樣式」，預設白色卡片＋陰影</td><td>吃「背景樣式」，預設 rgba(0,0,0,.35) 淡深色，無框</td><td>吃「背景樣式」，預設 rgba(30,40,90,.85) 深藍，無框</td></tr>
   <tr><td>圓角</td><td>4px</td><td>4px</td><td>0.6em</td><td>0.6em（卡片 .15em）</td><td>0.6em</td></tr>
   <tr><td>標題</td><td>.75em，文字顏色</td><td>同現有，文字顏色</td><td>.5em，文字顏色（預設 #888）</td><td>.6em，文字顏色（預設 #FFFFFF），無底線</td><td>.6em，文字顏色（預設 #FFFFFF），無底線</td></tr>
-  <tr><td>數字與冒號</td><td>.75em，時間顏色</td><td>同現有，時間顏色</td><td>.92em 粗體，時間顏色（預設 #333）</td><td>每位數一張卡片（寬 1.15em、高 1.6em，橫幅 .8em、1.1em），1em 粗體、系統字型 tabular-nums，時間顏色（預設 #FFFFFF）；無冒號；卡片底固定 rgba(255,255,255,.18)，中間 1px 分隔線</td><td>圓環中央 .8em 粗體，時間顏色（預設 #FFFFFF）；無冒號；環直徑 2.7em（640x960 為 3em，橫幅 1.5em）</td></tr>
+  <tr><td>數字與冒號</td><td>.75em，時間顏色</td><td>同現有，時間顏色</td><td>.92em 粗體，時間顏色（預設 #333）</td><td>每位數一張卡片（寬 1.15em、高 1.6em，橫幅 .8em、1.1em），1em 粗體、系統字型 tabular-nums，時間顏色（預設 #FFFFFF）；無冒號；卡片底固定 #2B2F36（不透明，翻動時才不會透出舊數字），中間 1px 分隔線</td><td>圓環中央 .8em 粗體，時間顏色（預設 #FFFFFF）；無冒號；環直徑 2.7em（640x960 為 3em，橫幅 1.5em）</td></tr>
   <tr><td>單位（天時分秒）</td><td>.4em 半透明白</td><td>同現有</td><td>.4em，文字顏色（預設 #888，同標題）</td><td>.5em，文字顏色（預設 #FFFFFF，同標題）</td><td>.5em，文字顏色（預設 #FFFFFF，同標題），在圓環下方</td></tr>
   <tr><td>動畫</td><td>無</td><td>無</td><td>進度條由空到滿＝本分鐘已過秒數÷60，逐幀更新、每分鐘循環，結束為滿格；🛒（白色圓形底）貼在填滿末端往右跑</td><td>數字變動時只有那一位翻：上半片以 rotateX 往下翻，約 0.34 秒（前後半段各 0.17 秒），露出新數字</td><td>進度弧從 12 點鐘方向順時針；秒＝剩餘秒÷60（逐幀平滑）、分＝剩餘分÷60、時＝剩餘時÷24、天＝剩餘天數÷30（上限滿格，待確認：天數沒有天然上限）</td></tr>
   <tr><td>位置</td><td>水平：左／中／右</td><td colspan="4">水平：左／中／右；垂直：上／中／下</td></tr>
@@ -382,7 +382,7 @@ body.show-ghost .module-countdown .ui-ghost{display:block}
     <li>沿用 <code>.countdown-box</code> 結構（標題＋天時分秒），吃現有的水平／垂直位置、背景樣式、文字顏色、時間顏色；不要冒號。</li>
     <li>方塊寬度 64% 為示意值，不鎖現有 UI 高度、依內容。<span class="note">待確認：實際寬度與是否接受超出現有 UI 範圍。</span></li>
     <li>字型：系統字型＋<code>font-variant-numeric: tabular-nums</code>，數字粗體，不嵌字型。<span class="note">待確認：若要像參考圖的窄體字，需另嵌字型，要評估 zip 大小與授權。</span></li>
-    <li>卡片底色固定 <code>rgba(255,255,255,.18)</code>；時間顏色管數字，文字顏色管標題與天時分秒單位。</li>
+    <li>卡片底色固定 <code>#2B2F36</code>，必須不透明（半透明時翻動的半片會透出底下的舊數字）；時間顏色管數字，文字顏色管標題與天時分秒單位。</li>
     <li>天數超過 99 時的顯示方式（第三位數）<span class="note">待確認</span>，Demo 只畫兩位。</li>
     <li>倒數結束：強制寫入 00 並停住，不再翻動。</li>
     <li>開啟影片背景時，右下角音量鈕（<code>right/bottom 10px</code>）可能與方塊重疊，<span class="note">待確認</span>。</li>
