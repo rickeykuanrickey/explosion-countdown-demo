@@ -18,6 +18,12 @@ h2{font-size:16px;margin:36px 0 10px}
 .panel .pnote{color:#999;font-size:12px}
 .panel .pgrp{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;padding:8px 0 0;margin-top:8px;border-top:1px dashed #e6e8ec}
 .panel .pgrp > b{min-width:104px;font-size:12px;color:#555}
+/* 欄位標示：藍＝現有欄位（schema 已有），橘＝新增欄位 */
+.panel .f-old,.panel .f-new{border-radius:6px;padding:3px 8px}
+.panel .f-old{background:#eef3ff;box-shadow:inset 0 0 0 1px #c3d2f4}
+.panel .f-new{background:#fff3df;box-shadow:inset 0 0 0 1px #f0c987}
+.panel .fset{display:inline-flex;align-items:center;gap:12px}
+.panel .legend{display:inline-flex;gap:8px;font-size:12px}
 .panel button{border:1px solid #cfd3da;background:#fff;border-radius:6px;padding:5px 12px;cursor:pointer;font-size:13px}
 .grid{display:grid;grid-template-columns:repeat(3,auto);gap:22px 26px;justify-content:start;margin-top:18px}
 .cell .cap{font-size:12px;color:#777;margin-bottom:6px}
@@ -254,48 +260,49 @@ body.show-ghost .module-countdown .ui-ghost{display:block}
 <!-- 控制列：對應預計新增的後台自訂欄位 -->
 <div class="panel">
   <strong>模擬後台自訂欄位</strong>
-  <small class="pnote">同一個欄位出現在多個區塊時是同一個後台欄位，改任一處都會同步</small>
+  <span class="legend"><span class="f-old">現有欄位</span><span class="f-new">新增欄位</span></span>
+  <small class="pnote">另有新增欄位「款式」<code>styleType</code>，Demo 以列區分，不在控制列。同一個欄位出現在多個區塊時是同一個後台欄位，改任一處都會同步</small>
   <div class="pgrp">
     <b>共用</b>
-    <label>水平位置
+    <label class="f-old">水平位置
       <select id="hAlign"><option value="left">置左</option><option value="center">置中</option><option value="right">置右</option></select></label>
-    <label>垂直位置
+    <label class="f-new">垂直位置
       <select id="vAlign"><option value="top">上</option><option value="middle">中</option><option value="bottom">下</option></select></label>
-    <label>文字顏色 <input type="color" id="fgColor" value="#fdf53c"></label>
-    <label>時間顏色 <input type="color" id="tcColor" value="#ffffff"></label>
+    <label class="f-old">文字顏色 <input type="color" id="fgColor" value="#fdf53c"></label>
+    <label class="f-old">時間顏色 <input type="color" id="tcColor" value="#ffffff"></label>
     <button id="colorReset">顏色還原樣式預設</button>
     <small class="pnote">現有款式只吃水平位置、文字顏色、時間顏色</small>
   </div>
   <div class="pgrp">
     <b>背景樣式</b>
-    <label><input type="radio" name="bgMode" value="default" checked> 樣式預設</label>
+    <span class="fset f-new"><label><input type="radio" name="bgMode" value="default" checked> 樣式預設</label>
     <label><input type="radio" name="bgMode" value="clear"> 透明</label>
     <label><input type="radio" name="bgMode" value="solid"> 單色</label>
-    <label><input type="radio" name="bgMode" value="gradient"> 漸層</label>
-    <span id="solidBox"> <input type="color" id="bgColor" value="#2b6cb0">
+    <label><input type="radio" name="bgMode" value="gradient"> 漸層</label></span>
+    <span id="solidBox" class="f-new"> <input type="color" id="bgColor" value="#2b6cb0">
       透明度 <input type="number" id="bgAlpha" min="0" max="1" step="0.1" value="1" style="width:56px"> <small style="color:#888">0 完全透明～1 不透明</small></span>
-    <span id="gradBox" style="flex-basis:100%"><textarea id="bgGrad" rows="2" style="width:100%;max-width:640px;font-size:12px">background: linear-gradient(0deg,rgba(42, 123, 155, 1) 0%, rgba(87, 199, 133, 1) 50%, rgba(237, 221, 83, 1) 100%);</textarea>
+    <span id="gradBox" class="f-new" style="flex-basis:100%"><textarea id="bgGrad" rows="2" style="width:100%;max-width:640px;font-size:12px">background: linear-gradient(0deg,rgba(42, 123, 155, 1) 0%, rgba(87, 199, 133, 1) 50%, rgba(237, 221, 83, 1) 100%);</textarea>
       <small id="gradMsg" style="color:#888">貼上 CSS 漸層語法，格式同 Post Lite「漸層樣式」欄位</small></span>
     <small class="pnote">現有款式不吃</small>
   </div>
   <div class="pgrp">
     <b>新款式-進度條</b>
-    <label>進度條色 <input type="color" id="mainColor" value="#7b61ff"></label>
-    <label>進度條 emoji <input type="text" id="runnerEmoji" value="🛒" style="width:60px" placeholder="留空＝不顯示"></label>
+    <label class="f-new">進度條色 <input type="color" id="mainColor" value="#7b61ff"></label>
+    <label class="f-new">進度條 emoji <input type="text" id="runnerEmoji" value="🛒" style="width:60px" placeholder="留空＝不顯示"></label>
   </div>
   <div class="pgrp">
     <b>新款式-翻牌</b>
-    <label>卡片顏色 <input type="color" id="cardColor" value="#272a2f"></label>
-    <label>卡片透明度 <input type="number" id="cardAlpha" min="0" max="1" step="0.1" value="1" style="width:56px"> <small style="color:#888">0 完全透明～1 不透明</small></label>
-    <label>卡片陰影 <select id="cardShadow"><option value="none">無</option><option value="normal" selected>一般</option><option value="strong">加深</option></select></label>
-    <label>單位顏色 <input type="color" id="unitColor" value="#6b6b6b"></label>
-    <label>文字效果 <select id="textEffect"><option value="none">無</option><option value="glow">白色光暈</option><option value="shadow">黑色陰影</option></select></label>
+    <label class="f-new">卡片顏色 <input type="color" id="cardColor" value="#272a2f"></label>
+    <label class="f-new">卡片透明度 <input type="number" id="cardAlpha" min="0" max="1" step="0.1" value="1" style="width:56px"> <small style="color:#888">0 完全透明～1 不透明</small></label>
+    <label class="f-new">卡片陰影 <select id="cardShadow"><option value="none">無</option><option value="normal" selected>一般</option><option value="strong">加深</option></select></label>
+    <label class="f-new">單位顏色 <input type="color" id="unitColor" value="#6b6b6b"></label>
+    <label class="f-new">文字效果 <select id="textEffect"><option value="none">無</option><option value="glow">白色光暈</option><option value="shadow">黑色陰影</option></select></label>
   </div>
   <div class="pgrp">
     <b>新款式-圓圈</b>
-    <label>圓環顏色 <input type="color" data-mirror="mainColor" value="#7b61ff"> <small style="color:#888">＝進度條色欄位</small></label>
-    <label>單位顏色 <input type="color" data-mirror="unitColor" value="#6b6b6b"></label>
-    <label>文字效果 <select data-mirror="textEffect"><option value="none">無</option><option value="glow">白色光暈</option><option value="shadow">黑色陰影</option></select></label>
+    <label class="f-new">圓環顏色 <input type="color" data-mirror="mainColor" value="#7b61ff"> <small style="color:#888">＝進度條色欄位</small></label>
+    <label class="f-new">單位顏色 <input type="color" data-mirror="unitColor" value="#6b6b6b"></label>
+    <label class="f-new">文字效果 <select data-mirror="textEffect"><option value="none">無</option><option value="glow">白色光暈</option><option value="shadow">黑色陰影</option></select></label>
   </div>
   <div class="pgrp">
     <b>Demo 工具</b>
