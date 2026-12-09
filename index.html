@@ -518,7 +518,7 @@ body.show-ghost .module-countdown .ui-ghost{display:block}
   </ul>
 
   <h3>Demo 預設組合（僅示意）</h3>
-  <p>翻牌、圓圈兩列的標題右側各有三個按鈕，一鍵切換該列三個模組的風格，供提案展示用。按鈕只是把下表的欄位值一次填進去，欄位名稱與控制列一致，<b>下表全部可在後台以欄位設定組合出來</b>，沒有欄位以外的效果。正式是否做成後台「樣式組合」選項<span class="note">待確認</span>。控制列有動過的值會蓋過預設組合。</p>
+  <p>翻牌、圓圈兩列的標題右側各有三個按鈕，一鍵切換該列三個模組的風格，供提案展示用。按鈕只是把下表的欄位值一次填進去，欄位名稱與控制列一致，<b>下表全部可在後台以欄位設定組合出來</b>，沒有欄位以外的效果。正式是否做成後台「樣式組合」選項<span class="note">待確認</span>。點按鈕後該列完整呈現預設組合；之後再動控制列的欄位，只有動到的那個欄位會蓋過預設組合。</p>
   <table class="spec" style="max-width:1100px">
     <tr><th>款式</th><th>組合</th><th>背景樣式</th><th>卡片顏色／透明度</th><th>時間顏色</th><th>文字顏色</th><th>文字效果</th><th>卡片陰影</th></tr>
     <tr><td>翻牌</td><td>經典深炭</td><td>樣式預設</td><td>#272A2F／1</td><td>#FFFFFF</td><td>#222222</td><td>無</td><td>一般</td></tr>
@@ -733,7 +733,7 @@ var rows = [
 ];
 
 // Demo 預設組合（只給提案展示用，不是後台欄位）：只套用到該款那一列的三個模組。
-// 預設組合的每個屬性都對應一個後台欄位（背景樣式、卡片顏色／透明度、時間顏色、文字顏色、文字效果、卡片陰影）。控制列有動過的值會蓋過預設組合
+// 預設組合的每個屬性都對應一個後台欄位（背景樣式、卡片顏色／透明度、時間顏色、文字顏色、文字效果、卡片陰影）。控制列與預設組合以後動的為準（逐欄位）
 var presets = {
   6: [
     { name: '經典深炭', bgMode: 'default', card: '#272A2F', alpha: 1, tc: '#FFFFFF', fg: '#222222', textEffect: 'none', cardShadow: 'normal' },
@@ -751,6 +751,11 @@ var TEXT_EFFECTS = { none: 'none', glow: '0 0 .3em rgba(255,255,255,.8)', shadow
 var TEXT_FILTERS = { none: 'none', glow: 'drop-shadow(0 0 .3em rgba(255,255,255,.8))', shadow: 'drop-shadow(0 .05em .2em rgba(0,0,0,.6))' }; // 跑馬燈（SVG 文字）改用 filter
 var CARD_SHADOWS = { none: 'none', normal: '0 .06em .16em rgba(0,0,0,.35)', strong: '0 .08em .22em rgba(0,0,0,.5)' };
 var curPreset = { 6: 0, 7: 0 };
+// 「後動的贏」：控制列欄位比該列預設組合晚動才蓋過預設組合；沒有預設組合的列，動過就套用
+var seq = 0;
+var touchSeq = { fg: 0, tc: 0, card: 0, alpha: 0, fx: 0, sh: 0, bg: 0 };
+var presetSeq = { 6: 0, 7: 0 };
+function panelWins(key, pr, theme) { return touchSeq[key] > 0 && (!pr || touchSeq[key] > presetSeq[theme]); }
 
 function build() {
   var grid = document.getElementById('grid');
@@ -763,6 +768,7 @@ function build() {
         var b = document.createElement('button'); b.type = 'button'; b.className = 'pbtn' + (i === curPreset[r.theme] ? ' on' : ''); b.textContent = p.name;
         b.onclick = function () {
           curPreset[r.theme] = i;
+          presetSeq[r.theme] = ++seq; // 點預設組合後，這一列完整呈現該組合
           Array.prototype.forEach.call(ps.querySelectorAll('.pbtn'), function (x, j) { x.classList.toggle('on', j === i); });
           applyControls();
         };
@@ -793,24 +799,24 @@ function applyControls() {
     var pr = presets[m.theme] ? presets[m.theme][curPreset[m.theme]] : null; // Demo 預設組合（只有翻牌、圓圈兩列有）
     if (m.theme === 3) m.box.style.setProperty('--c3', color); // 進度條色只給進度條款
     // 文字顏色、時間顏色：沿用現有欄位 textColor / timeColor，六款共用；動過色票才覆蓋樣式預設（其次是預設組合）
-    if (colorTouched.fg) m.box.style.setProperty('--fg', document.getElementById('fgColor').value);
+    if (panelWins('fg', pr, m.theme)) m.box.style.setProperty('--fg', document.getElementById('fgColor').value);
     else if (pr && pr.fg) m.box.style.setProperty('--fg', pr.fg); else m.box.style.removeProperty('--fg');
-    if (colorTouched.tc) m.box.style.setProperty('--tc', document.getElementById('tcColor').value);
+    if (panelWins('tc', pr, m.theme)) m.box.style.setProperty('--tc', document.getElementById('tcColor').value);
     else if (pr && pr.tc) m.box.style.setProperty('--tc', pr.tc); else m.box.style.removeProperty('--tc');
     // 文字效果（六款共用）：套用在直接壓在背景上的文字，翻牌卡片數字不套用；跑馬燈改用 filter
-    var fx = effectTouched ? document.getElementById('textEffect').value : (pr && pr.textEffect) || 'none';
+    var fx = panelWins('fx', pr, m.theme) ? document.getElementById('textEffect').value : (pr && pr.textEffect) || 'none';
     m.box.style.setProperty('--tfx', TEXT_EFFECTS[fx]);
     m.box.style.setProperty('--tfxf', TEXT_FILTERS[fx]);
     // 卡片陰影（翻牌）
     if (m.theme === 6) {
-      var cs = shadowTouched ? document.getElementById('cardShadow').value : (pr && pr.cardShadow) || 'normal';
+      var cs = panelWins('sh', pr, m.theme) ? document.getElementById('cardShadow').value : (pr && pr.cardShadow) || 'normal';
       m.box.style.setProperty('--cardsh', CARD_SHADOWS[cs]);
     }
     // 背景樣式：樣式預設／透明／單色（色票＋透明度）／漸層（CSS 語法）；選「樣式預設」時才看預設組合
     var bg = getBgValue();
-    if (bg === null && pr && pr.bgMode !== 'default') bg = bgFromParts(pr.bgMode, pr.bg, pr.bgAlpha);
+    if (pr && !panelWins('bg', pr, m.theme)) bg = pr.bgMode === 'default' ? null : bgFromParts(pr.bgMode, pr.bg, pr.bgAlpha);
     if (bg === null) m.box.style.removeProperty('--bgc'); else m.box.style.setProperty('--bgc', bg);
-    if (m.theme === 6) applyCard(m.box, pr);
+    if (m.theme === 6) applyCard(m.box, pr, m.theme);
     m.box.classList.toggle('bg-clear', bg === 'transparent');
   });
   // 對照框：高度取同尺寸「現有樣式」方塊實際高度，位置跟隨目前水平／垂直設定
@@ -853,9 +859,9 @@ function shadeRgba(hex, k, a) {
   var c = [1, 3, 5].map(function (i) { return Math.max(0, Math.min(255, Math.round(parseInt(hex.substr(i, 2), 16) * k))); });
   return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')';
 }
-function applyCard(box, pr) {
-  var hex = cardTouched.color ? document.getElementById('cardColor').value : (pr && pr.card) || '#272a2f';
-  var a = cardTouched.alpha ? parseFloat(document.getElementById('cardAlpha').value) : (pr && pr.alpha !== undefined ? pr.alpha : 1);
+function applyCard(box, pr, theme) {
+  var hex = panelWins('card', pr, theme) ? document.getElementById('cardColor').value : (pr && pr.card) || '#272a2f';
+  var a = panelWins('alpha', pr, theme) ? parseFloat(document.getElementById('cardAlpha').value) : (pr && pr.alpha !== undefined ? pr.alpha : 1);
   a = isNaN(a) ? 1 : Math.max(0, Math.min(1, a));
   box.style.setProperty('--ct1', shadeRgba(hex, 1.19, a));
   box.style.setProperty('--ct2', shadeRgba(hex, 1, a));
@@ -902,18 +908,12 @@ function tick() {
 }
 
 document.querySelectorAll('.panel select,.panel input').forEach(function (x) { x.addEventListener('input', applyControls); });
-var colorTouched = { fg: false, tc: false };
-document.getElementById('fgColor').addEventListener('input', function () { colorTouched.fg = true; applyControls(); });
-document.getElementById('tcColor').addEventListener('input', function () { colorTouched.tc = true; applyControls(); });
-var cardTouched = { color: false, alpha: false }; // 卡片顏色、透明度：動過才蓋過預設組合
-document.getElementById('cardColor').addEventListener('input', function () { cardTouched.color = true; applyControls(); });
-document.getElementById('cardAlpha').addEventListener('input', function () { cardTouched.alpha = true; applyControls(); });
-var effectTouched = false, shadowTouched = false; // 文字效果、卡片陰影：動過才蓋過預設組合
-document.getElementById('textEffect').addEventListener('input', function () { effectTouched = true; applyControls(); });
-document.getElementById('cardShadow').addEventListener('input', function () { shadowTouched = true; applyControls(); });
-document.getElementById('colorReset').onclick = function () { colorTouched = { fg: false, tc: false }; cardTouched = { color: false, alpha: false }; effectTouched = shadowTouched = false; applyControls(); };
-['bgColor', 'bgAlpha', 'bgGrad'].forEach(function (id) { document.getElementById(id).addEventListener('input', applyControls); });
-document.querySelectorAll('input[name=bgMode]').forEach(function (r) { r.addEventListener('change', applyControls); });
+// 控制列與預設組合「後動的贏」：每個欄位記下最後一次被動到的順序號，0 代表沒動過
+[['fgColor', 'fg'], ['tcColor', 'tc'], ['cardColor', 'card'], ['cardAlpha', 'alpha'], ['textEffect', 'fx'], ['cardShadow', 'sh'], ['bgColor', 'bg'], ['bgAlpha', 'bg'], ['bgGrad', 'bg']].forEach(function (p) {
+  document.getElementById(p[0]).addEventListener('input', function () { touchSeq[p[1]] = ++seq; applyControls(); });
+});
+document.querySelectorAll('input[name=bgMode]').forEach(function (r) { r.addEventListener('change', function () { touchSeq.bg = ++seq; applyControls(); }); });
+document.getElementById('colorReset').onclick = function () { ['fg', 'tc', 'card', 'alpha', 'fx', 'sh'].forEach(function (k) { touchSeq[k] = 0; }); applyControls(); };
 
 // 透明／單色（色票 #RRGGBB 加上透明度，轉成 rgba()）的背景值；控制列與預設組合共用同一個換算
 function bgFromParts(mode, hex, alpha) {
