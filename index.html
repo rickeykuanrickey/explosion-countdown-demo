@@ -146,8 +146,8 @@ th{background:#f0f2f5}
 /* 半透明（透明度 < 1，由程式加 .translucent）：同一區域同一時間只露出一層。
    上半區：翻下的半片（舊數字）轉到 90 度前，靜態上半片連同底色整片隱藏；下半區：落下的半片接手後，靜態下半片整片隱藏到動畫結束。
    只加在靜態半片的 backdrop-filter 讓數字不被底圖干擾；翻動中的半片不加（3D 轉動中的模糊在 Safari 可能畫錯） */
-.module-countdown .translucent .fc.flip .top{animation:fc-hold-t .15s steps(1,end)}
-.module-countdown .translucent .fc.flip .bot{animation:fc-hold-b .1501s steps(1,end) forwards} /* 多 0.1ms：落下的半片開始的那一刻，靜態下半片仍在，交接點不會出現空窗 */
+.module-countdown .translucent .fc.flip .top{animation:fc-hold-t .17s steps(1,end)}
+.module-countdown .translucent .fc.flip .bot{animation:fc-hold-b .133s steps(1,end) forwards} /* 交接留約 1 幀空窗而不是重疊：各元素的動畫起點可能差 1 幀，空窗發生在翻動半片轉到 90 度、側面幾乎沒有高度的瞬間，肉眼看不出；重疊則會在半透明時露出兩層 */
 .module-countdown .translucent .fc .h.top,.module-countdown .translucent .fc .h.bot{-webkit-backdrop-filter:blur(.25em);backdrop-filter:blur(.25em)}
 @keyframes fc-ff{from{transform:perspective(8em) rotateX(0)}to{transform:perspective(8em) rotateX(-90deg);visibility:hidden}}
 @keyframes fc-fb{from{transform:perspective(8em) rotateX(90deg);visibility:hidden}to{transform:perspective(8em) rotateX(0)}}
